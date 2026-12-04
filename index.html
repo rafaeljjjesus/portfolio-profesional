@@ -58,6 +58,7 @@
     function render(filter='Todos'){
       const items=projects.filter(p=>filter==='Todos'||(filter==='Otros'&&!['Video','Fotografía'].includes(p.type))||p.type===filter);
       count.textContent=`${items.length} ${items.length===1?'proyecto':'proyectos'}`;
+      document.querySelector('.empty-note').style.display=items.length?'none':'';
       grid.innerHTML=items.map((p,i)=>`<article class="project"><button class="media" data-index="${projects.indexOf(p)}" aria-label="Abrir ${p.title}">${p.src?(p.type==='Video'?`<video src="${p.src}" poster="${p.poster||''}" muted playsinline preload="metadata"></video>`:`<img src="${p.src}" alt="${p.title}" loading="lazy">`):'<span class="placeholder"></span>'}</button><div class="project-info"><div><div class="project-title">${p.title}</div><div class="project-meta">${p.year||''}</div></div><div class="project-type">${p.type||'Proyecto'}</div></div></article>`).join('');
       grid.querySelectorAll('.media').forEach(btn=>btn.addEventListener('click',()=>openProject(projects[Number(btn.dataset.index)])));
     }
