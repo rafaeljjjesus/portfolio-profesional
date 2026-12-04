@@ -1,11 +1,11 @@
-# Portfolio creativo
+# Portfolio profesional — Rafael Jesús Fernández Sánchez
 
-Sitio estático adaptable, preparado para publicar en GitHub Pages. No necesita instalar nada.
+Portfolio audiovisual estático, preparado para GitHub Pages. No necesita instalar nada.
 
 ## Personalizarlo
 
-1. Abre `index.html` y busca los textos `Tu nombre`, `tu profesión`, `tu campo`, `Tu ciudad` y `hola@tudominio.com`. Sustitúyelos por tus datos.
-2. Crea una carpeta llamada `media` junto a `index.html` y copia ahí tus fotos, videos y portadas.
+1. Edita `index.html` para actualizar la biografía, ubicación y correo de contacto.
+2. Crea una carpeta llamada `media` junto a `index.html` y añade tus fotos, videos y portadas optimizados para web.
 3. En `index.html`, busca `const projects = [` y añade un objeto por proyecto. Ejemplos:
 
 ```js
@@ -22,3 +22,8 @@ El diseño usa los tonos `#288780`, `#24755E`, `#135A40`, `#18542D` y `#0D3F1B` 
 ## Publicarlo en GitHub Pages
 
 Sube `index.html`, `README.md` y la carpeta `media` a un repositorio. En el repositorio, abre **Settings → Pages**, elige la rama principal y la carpeta raíz, y guarda. GitHub publicará la web en unos minutos.
+
+
+## Cortos preparados
+
+He añadido las tarjetas de **Donde hubo fuego**, **Mala leche** y **Si no lo veo, no lo creo** al portfolio. Los archivos originales de `Cortos Acle` ocupan entre 260 y 463 MB cada uno, por encima del límite de 100 MB por archivo que admite GitHub. Para que se reproduzcan en la web, exporta copias MP4 H.264 optimizadas por debajo de ese límite y guárdalas en `media`, o publícalas en YouTube/Vimeo y añade sus enlaces.
