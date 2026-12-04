@@ -41,7 +41,7 @@
       <p class="empty-note" hidden>No hay proyectos en esta categoría todavía.</p>
     </section>
     <section class="about wrap" id="sobre-mi"><div><div class="eyebrow">Te lo cuento, no te lo digo.</div><h2>Historias <em>variopintas.</em></h2></div><div class="about-copy"><p>Soy <strong>Rafael Jesús Fernández Sánchez</strong>, creador audiovisual. Me interesa llevar a pantalla historias variopintas.</p><p>Me gusta formar parte del proceso creativo desde distintos lugares: delante de cámara y, en ocasiones, desde el guion técnico. Estos trabajos nacen de la colaboración y de lo que cada persona aporta a la historia.</p><div class="facts"><div class="fact"><strong>Badajoz · Salamanca</strong><span>Vinculado a ambas ciudades</span></div><div class="fact"><strong>Inglés</strong><span>Buen nivel</span></div></div></div></section>
-    <section class="contact wrap" id="contacto"><div><div class="eyebrow">¿Tienes algo en mente?</div><h2>Hablemos de tu <em>próximo proyecto.</em></h2><p>Si quieres proponer una colaboración o compartir una idea, puedes escribirme o llamarme.</p></div><div class="contact-actions"><a class="button" href="mailto:rafaeljesusfernandezsanchez@gmail.com">Escríbeme <span class="arrow">↗</span></a><a class="button" href="tel:+34642090560">Llamar <span class="arrow">↗</span></a></div></section>
+    <section class="contact wrap" id="contacto"><div><div class="eyebrow">¿Tienes algo en mente?</div><h2>Hablemos de tu <em>próximo proyecto.</em></h2><p>Si quieres proponer una colaboración o compartir una idea, puedes escribirme o llamarme.</p></div><div class="contact-actions"><a class="button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=rafaeljesusfernandezsanchez@gmail.com" target="_blank" rel="noopener noreferrer">Escríbeme <span class="arrow">↗</span></a><a class="button" href="tel:+34642090560">Llamar <span class="arrow">↗</span></a></div></section>
   </main>
   <footer class="footer wrap"><span>© <span id="year"></span> Rafael Jesús Fernández Sánchez</span><a href="#inicio">Volver arriba ↑</a><span>Hecho con intención.</span></footer>
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada"><button class="close" aria-label="Cerrar">×</button><div class="lightbox-content" id="lightbox-content"></div></div>
@@ -50,9 +50,9 @@
     // Imagen: { title: '...', type: 'Fotografía', year: '2026', src: 'media/foto.jpg' }
     // Video:  { title: '...', type: 'Video', year: '2026', src: 'media/video.mp4', poster: 'media/portada.jpg' }
     const projects = [
-      { title: 'Donde hubo fuego', type: 'Video', year: '2026 · Interpretación · trabajo colectivo', src: 'media/donde-hubo-fuego.mp4', preview: 'media/donde-hubo-fuego.mp4', previewStart: 22, previewEnd: 36 },
-      { title: 'Mala leche', type: 'Video', year: '2026 · Guion técnico · trabajo colectivo', src: 'media/mala-leche-full.mp4', preview: 'media/previews/mala-leche-hq.mp4' },
-      { title: 'Si no lo veo, no lo creo', type: 'Video', year: '2026 · Interpretación · trabajo colectivo', src: 'media/si-no-lo-veo-no-lo-creo.mp4', preview: 'media/si-no-lo-veo-no-lo-creo.mp4', previewStart: 70, previewEnd: 93 },
+      { title: 'Donde hubo fuego', type: 'Video', year: '2026 · Interpretación · edición', src: 'media/donde-hubo-fuego.mp4', preview: 'media/donde-hubo-fuego.mp4', previewStart: 22, previewEnd: 36 },
+      { title: 'Mala leche', type: 'Video', year: '2026 · Guion técnico · edición', src: 'media/mala-leche-full.mp4', preview: 'media/previews/mala-leche-hq.mp4' },
+      { title: 'Si no lo veo, no lo creo', type: 'Video', year: '2026 · Interpretación · edición', src: 'media/si-no-lo-veo-no-lo-creo.mp4', preview: 'media/si-no-lo-veo-no-lo-creo.mp4', previewStart: 70, previewEnd: 93 },
     ];
     const grid=document.querySelector('#project-grid'), count=document.querySelector('#project-count'), lightbox=document.querySelector('#lightbox'), lightboxContent=document.querySelector('#lightbox-content');
     function render(filter='Todos'){
