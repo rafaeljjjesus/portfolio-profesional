@@ -24,6 +24,6 @@ El diseño usa los tonos `#288780`, `#24755E`, `#135A40`, `#18542D` y `#0D3F1B` 
 Sube `index.html`, `README.md` y la carpeta `media` a un repositorio. En el repositorio, abre **Settings → Pages**, elige la rama principal y la carpeta raíz, y guarda. GitHub publicará la web en unos minutos.
 
 
-## Cortos preparados
+## Cortos publicados
 
-He añadido las tarjetas de **Donde hubo fuego**, **Mala leche** y **Si no lo veo, no lo creo** al portfolio. Los archivos originales de `Cortos Acle` ocupan entre 260 y 463 MB cada uno, por encima del límite de 100 MB por archivo que admite GitHub. Para que se reproduzcan en la web, exporta copias MP4 H.264 optimizadas por debajo de ese límite y guárdalas en `media`, o publícalas en YouTube/Vimeo y añade sus enlaces.
+Los tres cortos están añadidos como MP4 H.264 optimizados para web dentro de `media/`. Los archivos originales permanecen intactos en la carpeta local `Cortos Acle`.
