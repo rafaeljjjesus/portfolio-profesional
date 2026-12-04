@@ -38,10 +38,10 @@
       <div class="section-head"><div><div class="eyebrow">Una selección de mi trabajo</div><h2>Proyectos <em>destacados.</em></h2></div><div class="count mono" id="project-count">— proyectos</div></div>
       <div class="filters" aria-label="Filtrar proyectos"><button class="filter active" data-filter="Todos">Todos</button><button class="filter" data-filter="Video">Video</button><button class="filter" data-filter="Fotografía">Fotografía</button><button class="filter" data-filter="Otros">Otros</button></div>
       <div class="grid" id="project-grid"></div>
-      <p class="empty-note">Tus proyectos aparecerán aquí. Para añadirlos, sigue la guía rápida incluida en <strong>README.md</strong>.</p>
+      <p class="empty-note" hidden>No hay proyectos en esta categoría todavía.</p>
     </section>
-    <section class="about wrap" id="sobre-mi"><div><div class="eyebrow">Un poco sobre mí</div><h2>La mirada detrás de <em>cada historia.</em></h2></div><div class="about-copy"><p>Soy <strong>Rafael Jesús Fernández Sánchez</strong>, creador audiovisual. Me interesa encontrar el detalle que hace que cada proyecto se sienta único y convertirlo en una historia visual clara y memorable.</p><p>Trabajo desde la idea inicial hasta la pieza final, colaborando con personas y equipos que quieren comunicar algo con personalidad.</p><div class="facts"><div class="fact"><strong>Tu ciudad</strong><span>Base de trabajo</span></div><div class="fact"><strong>Disponible</strong><span>Para nuevos proyectos</span></div><div class="fact"><strong>ES / EN</strong><span>Idiomas</span></div></div></div></section>
-    <section class="contact wrap" id="contacto"><div><div class="eyebrow">¿Tienes algo en mente?</div><h2>Hagamos algo que <em>merezca verse.</em></h2><p>Cuéntame tu idea. Me encantará saber de qué se trata.</p></div><a class="button" href="mailto:hola@tudominio.com">Escríbeme <span class="arrow">↗</span></a></section>
+    <section class="about wrap" id="sobre-mi"><div><div class="eyebrow">Un poco sobre mí</div><h2>La mirada detrás de <em>cada historia.</em></h2></div><div class="about-copy"><p>Soy <strong>Rafael Jesús Fernández Sánchez</strong>, creador audiovisual. Me interesa contar historias a través de la imagen y encontrar la forma visual que mejor las expresa.</p><p>Este portfolio reúne cortometrajes y proyectos de fotografía. Cada trabajo nace de una idea y se construye con atención a la luz, el encuadre y el montaje.</p></div></section>
+    <section class="contact wrap" id="contacto"><div><div class="eyebrow">¿Tienes algo en mente?</div><h2>Hablemos de tu <em>próximo proyecto.</em></h2><p>Si quieres proponer una colaboración o compartir una idea, me encantará leerte.</p></div></section>
   </main>
   <footer class="footer wrap"><span>© <span id="year"></span> Rafael Jesús Fernández Sánchez</span><a href="#inicio">Volver arriba ↑</a><span>Hecho con intención.</span></footer>
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada"><button class="close" aria-label="Cerrar">×</button><div class="lightbox-content" id="lightbox-content"></div></div>
@@ -58,7 +58,7 @@
     function render(filter='Todos'){
       const items=projects.filter(p=>filter==='Todos'||(filter==='Otros'&&!['Video','Fotografía'].includes(p.type))||p.type===filter);
       count.textContent=`${items.length} ${items.length===1?'proyecto':'proyectos'}`;
-      document.querySelector('.empty-note').style.display=items.length?'none':'';
+      document.querySelector('.empty-note').hidden=items.length>0;
       grid.innerHTML=items.map((p,i)=>`<article class="project"><button class="media" data-index="${projects.indexOf(p)}" aria-label="Abrir ${p.title}">${p.src?(p.type==='Video'?`<video src="${p.preview||p.src}" poster="${p.poster||''}" muted playsinline ${p.preview?'autoplay':''} ${p.previewStart!=null? `data-preview-start="${p.previewStart}" data-preview-end="${p.previewEnd}"`:p.preview?'loop':''} preload="${p.preview?'auto':'metadata'}"></video>`:`<img src="${p.src}" alt="${p.title}" loading="lazy">`):'<span class="placeholder"></span>'}</button><div class="project-info"><div><div class="project-title">${p.title}</div><div class="project-meta">${p.year||''}</div></div><div class="project-type">${p.type||'Proyecto'}</div></div></article>`).join('');
       grid.querySelectorAll('.media').forEach(btn=>btn.addEventListener('click',()=>openProject(projects[Number(btn.dataset.index)])));
       grid.querySelectorAll('video[data-preview-start]').forEach(video=>{
