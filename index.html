@@ -77,7 +77,8 @@
     .text-link:hover{background:rgba(255,247,181,.1);border-color:var(--acid);transform:translateY(-2px)}
     h1{opacity:0;transform:translate3d(0,24px,0);filter:blur(6px);transition:opacity .9s ease .12s,transform 1s cubic-bezier(.16,1,.3,1) .12s,filter .9s ease .12s}
     h1.title-in{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
-    .brand{opacity:1;transform:none;transition:none}
+    .topbar{overflow-anchor:none}
+    .topbar .brand,.topbar .brand:hover{opacity:1!important;transform:none!important;translate:none!important;filter:none!important;animation:none!important;transition:none!important;will-change:auto;backface-visibility:hidden}
     @media(prefers-reduced-motion:reduce){h1,.brand{opacity:1;transform:none;filter:none;transition:none}}
 
   </style>
