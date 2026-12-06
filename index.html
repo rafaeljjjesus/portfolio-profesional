@@ -71,6 +71,18 @@
     .section-head .eyebrow.title-in,.about .eyebrow.title-in,.contact .eyebrow.title-in,.project-detail-heading .eyebrow.title-in{opacity:1;transform:translate3d(0,0,0)}
     @media(prefers-reduced-motion:reduce){h1,.brand,.section-head h2,.about h2,.contact h2,.project-detail-heading h2,.detail-player h3,.section-head .eyebrow,.about .eyebrow,.contact .eyebrow,.project-detail-heading .eyebrow,.section-head h2 em,.about h2 em,.contact h2 em,.project-detail-heading h2 em{opacity:1;transform:none;filter:none;transition:none}}
 
+  
+    /* Botón secundario y entradas desde ambas direcciones */
+    .text-link{display:inline-flex;align-items:center;justify-content:center;padding:13px 18px;border:1px solid rgba(255,247,181,.55);border-radius:3px;font-size:13px;font-weight:600;color:var(--paper);transition:background .2s,border-color .2s,color .2s,transform .2s}
+    .text-link:hover{background:rgba(255,247,181,.1);border-color:var(--acid);transform:translateY(-2px)}
+    h1{opacity:0;transform:translate3d(0,-30px,0);filter:blur(6px);transition:opacity .9s ease .12s,transform 1s cubic-bezier(.16,1,.3,1) .12s,filter .9s ease .12s}
+    h1.title-in{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+    .brand{opacity:0;transform:translate3d(0,-12px,0);transition:opacity .65s ease,transform .75s cubic-bezier(.16,1,.3,1)}
+    .brand.title-in{opacity:1;transform:translate3d(0,0,0)}
+    .about h2,.project-detail-heading h2{transform:translate3d(0,-26px,0)}
+    .about h2.title-in,.project-detail-heading h2.title-in{transform:translate3d(0,0,0)}
+    @media(prefers-reduced-motion:reduce){h1,.brand{opacity:1;transform:none;filter:none;transition:none}}
+
   </style>
 </head>
 <body>
