@@ -154,8 +154,8 @@
       detailInner.innerHTML='';
       detail.dataset.project='';
     }
-    function openProject(p,scroll=true){
-      if(detail.classList.contains('is-open')&&detail.dataset.project===p.title){closeProjectDetail();return}
+    function openProject(p,scroll=true,force=false){
+      if(!force&&detail.classList.contains('is-open')&&detail.dataset.project===p.title){closeProjectDetail();return}
       activeGallery=[];
       let content='';
       if(p.scenes){
@@ -189,7 +189,7 @@
     function showShort(scene,project){
       detailInner.innerHTML='<div class="project-detail-head"><div class="project-detail-heading"><span class="eyebrow">Prácticas de Narrativas</span><h2>'+project.title+'</h2></div><button class="project-detail-close" type="button">Cerrar proyecto ×</button></div><div class="detail-player"><button class="detail-back" type="button">← Volver a las escenas</button><h3>'+scene.title+'</h3><p class="project-meta">'+scene.roles+'</p><video src="'+scene.src+'" controls autoplay playsinline></video></div>';
       detail.querySelector('.project-detail-close').addEventListener('click',closeProjectDetail);
-      detail.querySelector('.detail-back').addEventListener('click',()=>openProject(project,false));
+      detail.querySelector('.detail-back').addEventListener('click',()=>openProject(project,false,true));
     }
     function showPhoto(index){if(!activeGallery.length)return;lightbox.classList.add('open');document.body.style.overflow='hidden';activePhotoIndex=(index+activeGallery.length)%activeGallery.length;photoViewerImage.src=activeGallery[activePhotoIndex];photoViewerImage.alt=`Sfera con Sfera, fotografía ${activePhotoIndex+1} de ${activeGallery.length}`;photoViewerCount.textContent=`${activePhotoIndex+1} / ${activeGallery.length}`;photoViewer.classList.add('open');photoViewer.setAttribute('aria-hidden','false')}
     function stepPhoto(direction){showPhoto(activePhotoIndex+direction)}
