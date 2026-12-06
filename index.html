@@ -242,7 +242,7 @@
 document.querySelectorAll('a.instagram-link').forEach(link=>{
   link.addEventListener('click',event=>{
     if(!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
-    const username=link.href.match(/instagram\\.com\\/([^/?#]+)/i)?.[1];
+    const username=link.href.match(/instagram\.com\/([^/?#]+)/i)?.[1];
     if(!username) return;
     event.preventDefault();
     let appOpened=false;
