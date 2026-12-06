@@ -61,6 +61,16 @@
     body::-webkit-scrollbar-thumb{background:rgba(255,247,181,.22);border:2px solid var(--ink);border-radius:99px}
     body::-webkit-scrollbar-thumb:hover{background:rgba(255,247,181,.48)}
 
+  
+    /* Aparición editorial de los títulos al entrar en pantalla */
+    .section-head h2,.about h2,.contact h2,.project-detail-heading h2,.detail-player h3{opacity:0;transform:translate3d(0,24px,0);filter:blur(5px);transition:opacity .75s ease,transform .85s cubic-bezier(.16,1,.3,1),filter .75s ease}
+    .section-head h2.title-in,.about h2.title-in,.contact h2.title-in,.project-detail-heading h2.title-in,.detail-player h3.title-in{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}
+    .section-head h2 em,.about h2 em,.contact h2 em,.project-detail-heading h2 em{display:inline-block;transform:translate3d(0,12px,0);opacity:.55;transition:transform .8s cubic-bezier(.16,1,.3,1) .12s,opacity .7s ease .12s}
+    .section-head h2.title-in em,.about h2.title-in em,.contact h2.title-in em,.project-detail-heading h2.title-in em{transform:translate3d(0,0,0);opacity:1}
+    .section-head .eyebrow,.about .eyebrow,.contact .eyebrow,.project-detail-heading .eyebrow{opacity:0;transform:translate3d(0,9px,0);transition:opacity .55s ease .08s,transform .65s cubic-bezier(.16,1,.3,1) .08s}
+    .section-head .eyebrow.title-in,.about .eyebrow.title-in,.contact .eyebrow.title-in,.project-detail-heading .eyebrow.title-in{opacity:1;transform:translate3d(0,0,0)}
+    @media(prefers-reduced-motion:reduce){.section-head h2,.about h2,.contact h2,.project-detail-heading h2,.detail-player h3,.section-head .eyebrow,.about .eyebrow,.contact .eyebrow,.project-detail-heading .eyebrow,.section-head h2 em,.about h2 em,.contact h2 em,.project-detail-heading h2 em{opacity:1;transform:none;filter:none;transition:none}}
+
   </style>
 </head>
 <body>
@@ -175,6 +185,7 @@
         content='<div class="project-detail-head"><div class="project-detail-heading"><h2>'+p.title+'</h2><p>'+p.description+'</p><p class="project-meta">'+(p.year||'')+'</p></div><button class="project-detail-close" type="button">Cerrar proyecto ×</button></div>'+(p.type==='Video'?'<video src="'+p.src+'" controls autoplay playsinline style="width:100%;max-height:76vh;display:block"></video>':'<img src="'+p.src+'" alt="'+p.title+'" style="max-width:100%;display:block">');
       }else{return}
       detailInner.innerHTML=content;
+      watchTitles(detailInner);
       detail.dataset.project=p.title;
       detail.classList.add('is-open');
       detail.querySelector('.project-detail-close').addEventListener('click',closeProjectDetail);
@@ -196,6 +207,7 @@
     }
     function showShort(scene,project){
       detailInner.innerHTML='<div class="project-detail-head"><div class="project-detail-heading"><span class="eyebrow">Prácticas de Narrativas</span><h2>'+project.title+'</h2></div><button class="project-detail-close" type="button">Cerrar proyecto ×</button></div><div class="detail-player"><button class="detail-back" type="button">← Volver a las escenas</button><h3>'+scene.title+'</h3><p class="project-meta">'+scene.roles+'</p><video src="'+scene.src+'" controls autoplay playsinline></video></div>';
+      watchTitles(detailInner);
       detail.querySelector('.project-detail-close').addEventListener('click',closeProjectDetail);
       detail.querySelector('.detail-back').addEventListener('click',()=>openProject(project,false,true));
     }
@@ -204,7 +216,7 @@
     function closePhoto(){photoViewer.classList.remove('open');photoViewer.setAttribute('aria-hidden','true');photoViewerImage.removeAttribute('src');lightbox.classList.remove('open');document.body.style.overflow=''}
     function closeLightbox(){closePhoto();activeGallery=[];document.body.style.overflow=''}
     document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.filter.active').classList.remove('active');b.classList.add('active');render(b.dataset.filter)}));
-    document.querySelector('#copy-phone').addEventListener('click',async()=>{const button=document.querySelector('#copy-phone');try{await navigator.clipboard.writeText('+34 642 090 560');button.innerHTML='Teléfono copiado ✓';setTimeout(()=>button.innerHTML='Copiar teléfono <span class="arrow">↗</span>',1800)}catch(e){button.textContent='+34 642 090 560'}});document.querySelector('.close').addEventListener('click',closePhoto);document.querySelector('.photo-viewer-close').addEventListener('click',closePhoto);document.querySelector('.photo-nav.prev').addEventListener('click',()=>stepPhoto(-1));document.querySelector('.photo-nav.next').addEventListener('click',()=>stepPhoto(1));lightbox.addEventListener('click',e=>{if(e.target===lightbox)closePhoto()});document.addEventListener('keydown',e=>{if(photoViewer.classList.contains('open')){if(e.key==='Escape')closePhoto();else if(e.key==='ArrowLeft')stepPhoto(-1);else if(e.key==='ArrowRight')stepPhoto(1)}else if(e.key==='Escape')closePhoto()});document.querySelector('#year').textContent=new Date().getFullYear();const ticker=document.querySelector('.ticker'),tickerInner=document.querySelector('.ticker-inner');let tickerFrame=0;function moveTicker(){if(!ticker||!tickerInner)return;const half=tickerInner.scrollWidth/2;const distance=half?((window.scrollY*.22)%half):0;tickerInner.style.transform=`translate3d(${-distance}px,0,0)`;tickerFrame=0}window.addEventListener('scroll',()=>{if(!tickerFrame)tickerFrame=requestAnimationFrame(moveTicker)},{passive:true});moveTicker();render();
+    document.querySelector('#copy-phone').addEventListener('click',async()=>{const button=document.querySelector('#copy-phone');try{await navigator.clipboard.writeText('+34 642 090 560');button.innerHTML='Teléfono copiado ✓';setTimeout(()=>button.innerHTML='Copiar teléfono <span class="arrow">↗</span>',1800)}catch(e){button.textContent='+34 642 090 560'}});document.querySelector('.close').addEventListener('click',closePhoto);document.querySelector('.photo-viewer-close').addEventListener('click',closePhoto);document.querySelector('.photo-nav.prev').addEventListener('click',()=>stepPhoto(-1));document.querySelector('.photo-nav.next').addEventListener('click',()=>stepPhoto(1));lightbox.addEventListener('click',e=>{if(e.target===lightbox)closePhoto()});document.addEventListener('keydown',e=>{if(photoViewer.classList.contains('open')){if(e.key==='Escape')closePhoto();else if(e.key==='ArrowLeft')stepPhoto(-1);else if(e.key==='ArrowRight')stepPhoto(1)}else if(e.key==='Escape')closePhoto()});document.querySelector('#year').textContent=new Date().getFullYear();const ticker=document.querySelector('.ticker'),tickerInner=document.querySelector('.ticker-inner');let tickerFrame=0;function moveTicker(){if(!ticker||!tickerInner)return;const half=tickerInner.scrollWidth/2;const distance=half?((window.scrollY*.22)%half):0;tickerInner.style.transform=`translate3d(${-distance}px,0,0)`;tickerFrame=0}window.addEventListener('scroll',()=>{if(!tickerFrame)tickerFrame=requestAnimationFrame(moveTicker)},{passive:true});moveTicker();const titleObserver=('IntersectionObserver'in window)?new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('title-in');titleObserver.unobserve(entry.target)}})},{threshold:.22,rootMargin:'0px 0px -35px 0px'}):null;function watchTitles(root=document){root.querySelectorAll('.section-head h2,.about h2,.contact h2,.project-detail-heading h2,.detail-player h3,.section-head .eyebrow,.about .eyebrow,.contact .eyebrow,.project-detail-heading .eyebrow').forEach(el=>{if(titleObserver)titleObserver.observe(el);else el.classList.add('title-in')})}watchTitles();render();
   </script>
 </body>
 </html>
