@@ -60,7 +60,7 @@
     const grid=document.querySelector('#project-grid'), count=document.querySelector('#project-count'), lightbox=document.querySelector('#lightbox'), lightboxContent=document.querySelector('#lightbox-content'), photoViewer=document.querySelector('#photo-viewer'), photoViewerImage=document.querySelector('#photo-viewer-image'), photoViewerCount=document.querySelector('#photo-viewer-count');
     let activeGallery=[], activePhotoIndex=0;
     function startCrossfadeSequence(container,clips){
-      if(!clips.length)return;
+      if(!container||!clips.length)return;
       container.innerHTML='';
       const players=[0,1].map(()=>{const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .65s ease';container.appendChild(v);return v});
       let index=0,active=0,switching=false;
@@ -72,22 +72,24 @@
       function advance(){
         if(switching)return;
         switching=true;
-        const next=1-active,nextIndex=(index+1)%clips.length;
+        const old=active,next=1-active,nextIndex=(index+1)%clips.length,currentClip=clips[index];
+        let segmentCheck=null;
+        const finish=()=>{
+          players[old].removeEventListener('ended',finish);
+          if(segmentCheck)players[old].removeEventListener('timeupdate',segmentCheck);
+          players[old].pause();active=next;index=nextIndex;switching=false;
+        };
+        players[old].addEventListener('ended',finish,{once:true});
+        if(currentClip.end!=null){segmentCheck=()=>{if(players[old].currentTime>=currentClip.end){players[old].pause();finish();}};players[old].addEventListener('timeupdate',segmentCheck);}
         loadClip(players[next],clips[nextIndex]);
-        players[next].style.opacity='1';
-        players[active].style.opacity='0';
-        const finish=()=>{players[active].pause();active=next;index=nextIndex;switching=false;};
-        players[active].addEventListener('ended',finish,{once:true});
-        const currentClip=clips[index];
-        if(currentClip.end!=null){
-          const check=()=>{if(switching&&players[active].currentTime>=currentClip.end){players[active].pause();finish();}};
-          players[active].addEventListener('timeupdate',check);
-        }
+        players[next].style.opacity='1';players[old].style.opacity='0';
       }
-      players[0].addEventListener('timeupdate',()=>{if(!switching&&active===0){const clip=clips[index];const remaining=clip.end!=null?clip.end-players[0].currentTime:players[0].duration-players[0].currentTime;if(remaining<=.7)advance();}});
-      players[1].addEventListener('timeupdate',()=>{if(!switching&&active===1){const clip=clips[index];const remaining=clip.end!=null?clip.end-players[1].currentTime:players[1].duration-players[1].currentTime;if(remaining<=.7)advance();}});
-      players[0].addEventListener('ended',()=>{if(!switching)advance()});
-      players[1].addEventListener('ended',()=>{if(!switching)advance()});
+      players.forEach((video,playerIndex)=>video.addEventListener('timeupdate',()=>{
+        if(switching||active!==playerIndex)return;
+        const clip=clips[index],remaining=clip.end!=null?clip.end-video.currentTime:video.duration-video.currentTime;
+        if(remaining<=.7)advance();
+      }));
+      players.forEach(video=>video.addEventListener('ended',()=>{if(!switching)advance()}));
       loadClip(players[0],clips[0]);players[0].style.opacity='1';
     }
     function render(filter='Todos'){
