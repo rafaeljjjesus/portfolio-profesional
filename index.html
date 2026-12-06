@@ -21,7 +21,39 @@
     @media(max-width:800px){.wrap{width:min(100% - 40px,680px)}.nav{gap:17px}.nav a{font-size:12px}.nav a:nth-child(2){display:none}.hero{width:100%;min-height:calc(100svh - 76px);padding:68px 24px 55px}.hero-copy{width:min(72%,560px)}.hero-art{min-height:0}.hero-photo img{object-position:70% center}.hero-art:before{background:linear-gradient(90deg,var(--ink) 0%,rgba(27,39,129,.78) 25%,rgba(27,39,129,.25) 65%,rgba(27,39,129,.04) 100%),linear-gradient(0deg,rgba(27,39,129,.72) 0%,transparent 28%,transparent 86%,rgba(27,39,129,.18) 100%)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 14px}.project,.project:nth-child(3n+1),.project:nth-child(3n+2){grid-column:auto}.project .media,.project:nth-child(3n+2) .media{aspect-ratio:16/9}.about{grid-template-columns:1fr;gap:25px}.contact{align-items:flex-start;flex-direction:column;padding:85px 0}.facts{gap:27px}}
     @media(max-width:520px){.wrap{width:calc(100% - 36px)}.topbar{height:66px}.nav{gap:13px}.nav a:nth-child(1){display:none}.nav .contact-link{padding:9px 12px}.hero{width:100%;min-height:calc(100svh - 66px);padding:58px 18px 48px}.hero-copy{width:100%;max-width:500px}.hero-art{min-height:0}.hero-photo img{object-position:72% center}.hero-art:before{background:linear-gradient(90deg,rgba(27,39,129,.86) 0%,rgba(27,39,129,.58) 44%,rgba(27,39,129,.12) 100%),linear-gradient(0deg,rgba(27,39,129,.78) 0%,transparent 30%,transparent 86%,rgba(27,39,129,.15) 100%)}h1{font-size:clamp(55px,17vw,80px)}.hero-actions{gap:17px}.ticker-inner{justify-content:flex-start;gap:28px}.work{padding:75px 0}.section-head{align-items:flex-start;gap:15px;flex-direction:column}.filters{overflow:auto;padding-bottom:5px}.filter{flex:none}.grid{grid-template-columns:1fr;gap:27px}.project,.project:nth-child(3n+1),.project:nth-child(3n+2){grid-column:1}.project .media,.project:nth-child(3n+2) .media{aspect-ratio:16/9}.about{padding:70px 0}.about-copy{font-size:15px}.facts{display:grid;grid-template-columns:1fr 1fr;gap:23px}.contact{padding:80px 0}.footer{gap:16px;flex-wrap:wrap}.footer span:last-child{width:100%}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
-  .topbar.wrap{width:100%;max-width:none;margin:0;padding-left:max(36px,calc((100vw - 1440px)/2));padding-right:max(36px,calc((100vw - 1440px)/2))}@media(max-width:800px){.topbar.wrap{padding-left:20px;padding-right:20px}}@media(max-width:520px){.topbar.wrap{padding-left:18px;padding-right:18px}}/* Hero a sangre, sin provocar desplazamiento horizontal */html,body{overflow-x:clip}.hero{width:100vw!important;max-width:none!important;margin-left:0!important}</style>
+  .topbar.wrap{width:100%;max-width:none;margin:0;padding-left:max(36px,calc((100vw - 1440px)/2));padding-right:max(36px,calc((100vw - 1440px)/2))}@media(max-width:800px){.topbar.wrap{padding-left:20px;padding-right:20px}}@media(max-width:520px){.topbar.wrap{padding-left:18px;padding-right:18px}}/* Hero a sangre, sin provocar desplazamiento horizontal */html,body{overflow-x:clip}.hero{width:100vw!important;max-width:none!important;margin-left:0!important}
+    /* Paneles de proyecto: un único sistema, integrado en la página */
+    .project-detail{display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-8px);transition:grid-template-rows .55s cubic-bezier(.2,.75,.25,1),opacity .4s ease,transform .55s cubic-bezier(.2,.75,.25,1);border-top:0 solid var(--line);margin-top:0}
+    .project-detail.is-open{grid-template-rows:1fr;opacity:1;transform:translateY(0);border-top-width:1px;margin-top:42px}
+    .project-detail-shell{min-height:0;overflow:hidden}
+    .project-detail-inner{padding:34px 0 12px}
+    .project-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:30px}
+    .project-detail-heading{max-width:760px}
+    .project-detail-heading h2{font-size:clamp(28px,4vw,48px);font-weight:500;letter-spacing:-.05em;margin:0 0 12px}
+    .project-detail-heading p{color:#c5d0c8;font-size:15px;line-height:1.7;margin:0}
+    .project-detail-close{flex:none;border:1px solid var(--line);background:transparent;color:#c5d0c8;border-radius:99px;padding:10px 15px;font-size:12px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+    .project-detail-close:hover,.detail-back:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+    .photo-gallery{padding:0;gap:14px}
+    .photo-gallery img{border-radius:2px;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+    .photo-gallery img:hover,.photo-gallery img:focus-visible{transform:translateY(-3px);opacity:.88;outline:none}
+    .narrative-scenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+    .scene-item h3{font-size:20px;font-weight:500;margin:0 0 7px}
+    .scene-preview{margin-top:14px;cursor:pointer}
+    .scene-preview video{width:100%;height:100%;object-fit:cover;display:block}
+    .scene-preview .scene-preview-label{transition:transform .3s ease,background .3s ease}
+    .detail-player{animation:detailFade .35s ease both}
+    .detail-player h3{font-size:clamp(24px,3vw,38px);font-weight:500;margin:20px 0 8px}
+    .detail-player video{width:100%;max-height:76vh;display:block;margin-top:18px;background:#080d38}
+    .detail-back{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:transparent;padding:10px 15px;color:#c5d0c8;cursor:pointer;border-radius:99px;font-size:12px;transition:background .2s,color .2s,border-color .2s}
+    .photo-viewer{opacity:0;transition:opacity .28s ease}
+    .photo-viewer.open{opacity:1}
+    .photo-viewer>img{transform:scale(.985);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+    .photo-viewer.open>img{transform:scale(1)}
+    @keyframes detailFade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:700px){.narrative-scenes{grid-template-columns:1fr}.project-detail.is-open{margin-top:30px}.project-detail-inner{padding-top:25px}.project-detail-head{gap:14px;flex-direction:column}.photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+    @media(prefers-reduced-motion:reduce){.project-detail,.photo-gallery img,.photo-viewer,.photo-viewer>img,.detail-player{transition:none!important;animation:none!important}}
+
+  </style>
 </head>
 <body>
   <header class="topbar wrap">
@@ -38,6 +70,7 @@
       <div class="section-head"><div><div class="eyebrow">Una selección de mi trabajo</div><h2>Proyectos <em>destacados.</em></h2></div><div class="count mono" id="project-count">— proyectos</div></div>
       <div class="filters" aria-label="Filtrar proyectos"><button class="filter active" data-filter="Todos">Todos</button><button class="filter" data-filter="Video">Video</button><button class="filter" data-filter="Fotografía">Fotografía</button><button class="filter" data-filter="Otros">Otros</button></div>
       <div class="grid" id="project-grid"></div>
+      <div class="project-detail" id="project-detail" aria-live="polite"><div class="project-detail-shell"><div class="project-detail-inner" id="project-detail-inner"></div></div></div>
       <p class="empty-note" hidden>No hay proyectos en esta categoría todavía.</p>
     </section>
     <section class="about wrap" id="sobre-mi"><div><div class="eyebrow">Un poco sobre mí</div><h2>Historias <em>variopintas.</em></h2></div><div class="about-copy"><p>Estudio Comunicación y Creación Audiovisual en la <strong>Universidad de Salamanca (USAL)</strong>. Me interesa especialmente la postproducción y estoy familiarizado con el manejo de cámaras tanto para fotografía como para vídeo.</p><div class="facts"><div class="fact"><strong>Badajoz · Salamanca</strong><span>Entre dos ciudades</span></div></div></div></section>
@@ -57,7 +90,7 @@
       ] },
       { title: 'Sfera con Sfera', type: 'Fotografía', year: '2026 · Serie fotográfica', src: 'media/sfera-con-sfera/p8050002.jpg', gallery: ["media/sfera-con-sfera/p8050003.jpg","media/sfera-con-sfera/p8010404.jpg","media/sfera-con-sfera/dscn2623.jpg","media/sfera-con-sfera/p7310334.jpg","media/sfera-con-sfera/dscn2645.jpg","media/sfera-con-sfera/p8050002.jpg","media/sfera-con-sfera/p8010419.jpg","media/sfera-con-sfera/p8020528.jpg","media/sfera-con-sfera/p8020526.jpg","media/sfera-con-sfera/dscn2588.jpg","media/sfera-con-sfera/dscn2577.jpg","media/sfera-con-sfera/dscn2601.jpg"], description: 'Una reinterpretación fotográfica de Roma desde la mirada de quien acaba de llegar. El recorrido sigue la luz, del día a la noche, para recoger lo efímero de una visita que se quedó corta.' },
     ];
-    const grid=document.querySelector('#project-grid'), count=document.querySelector('#project-count'), lightbox=document.querySelector('#lightbox'), lightboxContent=document.querySelector('#lightbox-content'), photoViewer=document.querySelector('#photo-viewer'), photoViewerImage=document.querySelector('#photo-viewer-image'), photoViewerCount=document.querySelector('#photo-viewer-count');
+    const grid=document.querySelector('#project-grid'), count=document.querySelector('#project-count'), detail=document.querySelector('#project-detail'), detailInner=document.querySelector('#project-detail-inner'), lightbox=document.querySelector('#lightbox'), lightboxContent=document.querySelector('#lightbox-content'), photoViewer=document.querySelector('#photo-viewer'), photoViewerImage=document.querySelector('#photo-viewer-image'), photoViewerCount=document.querySelector('#photo-viewer-count');
     let activeGallery=[], activePhotoIndex=0;
     function startCrossfadeSequence(container,clips){
       if(!container||!clips.length)return;
@@ -101,6 +134,7 @@
       loadClip(players[0],clips[0]);players[0].style.opacity='1';
     }
     function render(filter='Todos'){
+      closeProjectDetail();
       const items=projects.filter(p=>filter==='Todos'||(filter==='Video'&&(p.type==='Video'||p.scenes))||(filter==='Otros'&&!['Video','Fotografía'].includes(p.type))||p.type===filter);
       count.textContent=`${items.length} ${items.length===1?'proyecto':'proyectos'}`;
       document.querySelector('.empty-note').hidden=items.length>0;
@@ -115,26 +149,54 @@
         video.addEventListener('timeupdate',()=>{if(video.currentTime>=end){video.currentTime=start;video.play()}});
       });
     }
-    function openProject(p){
+    function closeProjectDetail(){
+      detail.classList.remove('is-open');
+      detailInner.innerHTML='';
+      detail.dataset.project='';
+    }
+    function openProject(p,scroll=true){
+      if(detail.classList.contains('is-open')&&detail.dataset.project===p.title){closeProjectDetail();return}
+      activeGallery=[];
+      let content='';
       if(p.scenes){
-        activeGallery=[];
-        lightboxContent.innerHTML='<div class="narrative-project"><div class="photo-project-head"><h2>'+p.title+'</h2><p>'+p.description+'</p><p class="project-meta">'+p.year+'</p></div><div class="narrative-scenes">'+p.scenes.map((scene,i)=>'<div class="scene-item"><h3>'+scene.title+'</h3><p class="project-meta">'+scene.roles+'</p><button class="scene-preview" data-scene-index="'+i+'" aria-label="Ver corto completo: '+scene.title+'"><span class="scene-preview-media"></span><span class="scene-preview-label">Ver corto completo ↗</span></button></div>').join('')+'</div></div>';
-        lightboxContent.querySelectorAll('.scene-preview').forEach(button=>{const scene=p.scenes[Number(button.dataset.sceneIndex)],media=button.querySelector('.scene-preview-media');if(scene.previewSegments)startCrossfadeSequence(media,scene.previewSegments.map(segment=>({src:scene.src,start:segment.start,end:segment.end})));else{const video=document.createElement('video');video.src=scene.preview||scene.src;video.muted=true;video.autoplay=true;video.loop=true;video.playsInline=true;video.preload='metadata';media.appendChild(video);}button.addEventListener('click',()=>showShort(scene,p));});
-      }else if(!p.src)return;
-      else if(p.gallery){activeGallery=p.gallery;lightboxContent.innerHTML=`<div class="photo-project"><div class="photo-project-head"><h2>${p.title}</h2><p>${p.description||''}</p></div><div class="photo-gallery">${p.gallery.map((src,i)=>`<img src="${src}" alt="${p.title}, fotografía ${i+1}" loading="eager" tabindex="0" role="button" aria-label="Ampliar fotografía ${i+1} de ${p.gallery.length}">`).join('')}</div></div>`;lightboxContent.querySelectorAll('.photo-gallery img').forEach((img,i)=>{img.addEventListener('click',()=>showPhoto(i));img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showPhoto(i)}})})}
-      else{activeGallery=[];lightboxContent.innerHTML=p.type==='Video'?`<video src="${p.src}" ${p.poster?`poster="${p.poster}"`:''} controls autoplay playsinline></video>`:`<img src="${p.src}" alt="${p.title}">`}
-      lightbox.classList.add('open');document.body.style.overflow='hidden';
+        content='<div class="project-detail-head"><div class="project-detail-heading"><h2>'+p.title+'</h2><p>'+p.description+'</p><p class="project-meta">'+p.year+'</p></div><button class="project-detail-close" type="button">Cerrar proyecto ×</button></div><div class="narrative-scenes">'+p.scenes.map((scene,i)=>'<div class="scene-item"><h3>'+scene.title+'</h3><p class="project-meta">'+scene.roles+'</p><button class="scene-preview" data-scene-index="'+i+'" aria-label="Ver corto completo: '+scene.title+'"><span class="scene-preview-media"></span><span class="scene-preview-label">Ver corto completo ↗</span></button></div>').join('')+'</div>';
+      }else if(p.gallery){
+        activeGallery=p.gallery;
+        content='<div class="project-detail-head"><div class="project-detail-heading"><h2>'+p.title+'</h2><p>'+p.description+'</p><p class="project-meta">'+p.year+'</p></div><button class="project-detail-close" type="button">Cerrar proyecto ×</button></div><div class="photo-gallery">'+p.gallery.map((src,i)=>'<img src="'+src+'" alt="'+p.title+', fotografía '+(i+1)+'" loading="eager" tabindex="0" role="button" aria-label="Ampliar fotografía '+(i+1)+' de '+p.gallery.length+'">').join('')+'</div>';
+      }else if(p.src){
+        content='<div class="project-detail-head"><div class="project-detail-heading"><h2>'+p.title+'</h2><p>'+p.description+'</p><p class="project-meta">'+(p.year||'')+'</p></div><button class="project-detail-close" type="button">Cerrar proyecto ×</button></div>'+(p.type==='Video'?'<video src="'+p.src+'" controls autoplay playsinline style="width:100%;max-height:76vh;display:block"></video>':'<img src="'+p.src+'" alt="'+p.title+'" style="max-width:100%;display:block">');
+      }else{return}
+      detailInner.innerHTML=content;
+      detail.dataset.project=p.title;
+      detail.classList.add('is-open');
+      detail.querySelector('.project-detail-close').addEventListener('click',closeProjectDetail);
+      if(p.scenes){
+        detail.querySelectorAll('.scene-preview').forEach(button=>{
+          const scene=p.scenes[Number(button.dataset.sceneIndex)],media=button.querySelector('.scene-preview-media');
+          if(scene.previewSegments)startCrossfadeSequence(media,scene.previewSegments.map(segment=>({src:scene.src,start:segment.start,end:segment.end})));
+          else{const video=document.createElement('video');video.src=scene.preview||scene.src;video.muted=true;video.autoplay=true;video.loop=true;video.playsInline=true;video.preload='metadata';media.appendChild(video)}
+          button.addEventListener('click',()=>showShort(scene,p));
+        });
+      }
+      if(p.gallery){
+        detail.querySelectorAll('.photo-gallery img').forEach((img,i)=>{
+          img.addEventListener('click',()=>showPhoto(i));
+          img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showPhoto(i)}});
+        });
+      }
+      if(scroll)requestAnimationFrame(()=>detail.scrollIntoView({behavior:'smooth',block:'start'}));
     }
     function showShort(scene,project){
-      lightboxContent.innerHTML='<div class="short-popup"><button class="short-back" type="button">← Volver a las escenas</button><h2>'+scene.title+'</h2><p class="project-meta">'+scene.roles+'</p><video src="'+scene.src+'" controls autoplay playsinline style="width:100%;max-height:76vh;display:block;margin-top:16px;object-fit:contain"></video></div>';
-      lightboxContent.querySelector('.short-back').addEventListener('click',()=>openProject(project));
+      detailInner.innerHTML='<div class="project-detail-head"><div class="project-detail-heading"><span class="eyebrow">Prácticas de Narrativas</span><h2>'+project.title+'</h2></div><button class="project-detail-close" type="button">Cerrar proyecto ×</button></div><div class="detail-player"><button class="detail-back" type="button">← Volver a las escenas</button><h3>'+scene.title+'</h3><p class="project-meta">'+scene.roles+'</p><video src="'+scene.src+'" controls autoplay playsinline></video></div>';
+      detail.querySelector('.project-detail-close').addEventListener('click',closeProjectDetail);
+      detail.querySelector('.detail-back').addEventListener('click',()=>openProject(project,false));
     }
-    function showPhoto(index){if(!activeGallery.length)return;activePhotoIndex=(index+activeGallery.length)%activeGallery.length;photoViewerImage.src=activeGallery[activePhotoIndex];photoViewerImage.alt=`Sfera con Sfera, fotografía ${activePhotoIndex+1} de ${activeGallery.length}`;photoViewerCount.textContent=`${activePhotoIndex+1} / ${activeGallery.length}`;photoViewer.classList.add('open');photoViewer.setAttribute('aria-hidden','false')}
+    function showPhoto(index){if(!activeGallery.length)return;lightbox.classList.add('open');document.body.style.overflow='hidden';activePhotoIndex=(index+activeGallery.length)%activeGallery.length;photoViewerImage.src=activeGallery[activePhotoIndex];photoViewerImage.alt=`Sfera con Sfera, fotografía ${activePhotoIndex+1} de ${activeGallery.length}`;photoViewerCount.textContent=`${activePhotoIndex+1} / ${activeGallery.length}`;photoViewer.classList.add('open');photoViewer.setAttribute('aria-hidden','false')}
     function stepPhoto(direction){showPhoto(activePhotoIndex+direction)}
-    function closePhoto(){photoViewer.classList.remove('open');photoViewer.setAttribute('aria-hidden','true');photoViewerImage.removeAttribute('src')}
-    function closeLightbox(){closePhoto();lightbox.classList.remove('open');lightboxContent.innerHTML='';activeGallery=[];document.body.style.overflow=''}
+    function closePhoto(){photoViewer.classList.remove('open');photoViewer.setAttribute('aria-hidden','true');photoViewerImage.removeAttribute('src');lightbox.classList.remove('open');document.body.style.overflow=''}
+    function closeLightbox(){closePhoto();activeGallery=[];document.body.style.overflow=''}
     document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.filter.active').classList.remove('active');b.classList.add('active');render(b.dataset.filter)}));
-    document.querySelector('.close').addEventListener('click',closeLightbox);document.querySelector('.photo-viewer-close').addEventListener('click',closePhoto);document.querySelector('.photo-nav.prev').addEventListener('click',()=>stepPhoto(-1));document.querySelector('.photo-nav.next').addEventListener('click',()=>stepPhoto(1));lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox()});document.addEventListener('keydown',e=>{if(photoViewer.classList.contains('open')){if(e.key==='Escape')closePhoto();else if(e.key==='ArrowLeft')stepPhoto(-1);else if(e.key==='ArrowRight')stepPhoto(1)}else if(e.key==='Escape')closeLightbox()});document.querySelector('#year').textContent=new Date().getFullYear();render();
+    document.querySelector('.close').addEventListener('click',closePhoto);document.querySelector('.photo-viewer-close').addEventListener('click',closePhoto);document.querySelector('.photo-nav.prev').addEventListener('click',()=>stepPhoto(-1));document.querySelector('.photo-nav.next').addEventListener('click',()=>stepPhoto(1));lightbox.addEventListener('click',e=>{if(e.target===lightbox)closePhoto()});document.addEventListener('keydown',e=>{if(photoViewer.classList.contains('open')){if(e.key==='Escape')closePhoto();else if(e.key==='ArrowLeft')stepPhoto(-1);else if(e.key==='ArrowRight')stepPhoto(1)}else if(e.key==='Escape')closePhoto()});document.querySelector('#year').textContent=new Date().getFullYear();render();
   </script>
 </body>
 </html>
