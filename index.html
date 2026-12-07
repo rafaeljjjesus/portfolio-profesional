@@ -137,7 +137,14 @@
     /* Moneda de Seis Pelas en el azul del texto */
     .sixpelas-mark img{filter:brightness(0) saturate(100%) invert(13%) sepia(88%) saturate(3000%) hue-rotate(218deg) brightness(88%) contrast(108%) drop-shadow(0 2px 3px rgba(0,0,0,.24))}.coin-reel-cell img{filter:contrast(1.08) drop-shadow(0 2px 3px rgba(0,0,0,.28))}
 
-  </style>
+  
+    /* Carretes superior e inferior: colores invertidos respecto al resto de la web */
+    .ticker,.ticker.coin-reel{background:#FAF0E6!important;color:#1B2781!important;border-top-color:rgba(27,39,129,.24)!important;border-bottom-color:rgba(27,39,129,.24)!important}
+    .ticker:before,.ticker:after{background:repeating-linear-gradient(90deg,transparent 0 7px,#1B2781 7px 19px,transparent 19px 31px)!important}
+    .ticker .ticker-frame{border-left-color:rgba(27,39,129,.3)!important;border-right-color:rgba(27,39,129,.3)!important}
+    .ticker .ticker-frame:before{border-color:rgba(27,39,129,.12)!important}
+    .ticker .ticker-frame>span{color:#1B2781!important}
+</style>
 </head>
 <body>
   <header class="topbar wrap" id="top">
