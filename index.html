@@ -138,12 +138,16 @@
     .sixpelas-mark img{filter:brightness(0) saturate(100%) invert(13%) sepia(88%) saturate(3000%) hue-rotate(218deg) brightness(88%) contrast(108%) drop-shadow(0 2px 3px rgba(0,0,0,.24))}.coin-reel-cell img{filter:contrast(1.08) drop-shadow(0 2px 3px rgba(0,0,0,.28))}
 
   
-    /* Carretes superior e inferior: colores invertidos respecto al resto de la web */
-    .ticker,.ticker.coin-reel{background:#FAF0E6!important;color:#1B2781!important;border-top-color:rgba(27,39,129,.24)!important;border-bottom-color:rgba(27,39,129,.24)!important}
-    .ticker:before,.ticker:after{background:repeating-linear-gradient(90deg,transparent 0 7px,#1B2781 7px 19px,transparent 19px 31px)!important}
-    .ticker .ticker-frame{border-left-color:rgba(27,39,129,.3)!important;border-right-color:rgba(27,39,129,.3)!important}
-    .ticker .ticker-frame:before{border-color:rgba(27,39,129,.12)!important}
-    .ticker .ticker-frame>span{color:#1B2781!important}
+
+    /* Cabecera y pie: colores invertidos, sin alterar los carretes */
+    .topbar{background:#1B2781;color:#FAF0E6;border-bottom-color:rgba(250,240,230,.22)}
+    .topbar .brand,.topbar .nav a,.topbar .nav .contact-link{color:#FAF0E6}
+    .topbar .brand span{color:#FAF0E6}
+    .topbar .nav a:hover{color:#fff}
+    .topbar .nav .contact-link{border-color:rgba(250,240,230,.45)}
+    .footer{position:relative;isolation:isolate;color:#FAF0E6;background:#1B2781;box-shadow:0 0 0 100vmax #1B2781;clip-path:inset(0 -100vmax)}
+    .footer .footer-credit,.footer .footer-top-button,.footer .footer-signoff{color:#FAF0E6}
+    .footer .footer-top-button{border-color:rgba(250,240,230,.45)}
 </style>
 </head>
 <body>
