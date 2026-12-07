@@ -92,6 +92,12 @@
     .ticker-frame>span{position:relative;z-index:1;font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--paper);white-space:nowrap}
     @media(max-width:520px){.ticker{height:82px}.ticker-inner{padding:0 18px}.ticker-frame{height:48px;min-width:190px;padding:0 25px}.ticker-frame>span{font-size:11px;letter-spacing:.12em}}
 
+
+    /* Navegación superior: los tres enlaces comparten el mismo tratamiento */
+    .nav a,.nav .contact-link{display:inline-flex;align-items:center;justify-content:center;padding:10px 15px;border:1px solid var(--line);border-radius:99px;color:var(--paper);font-size:13px;font-weight:600;line-height:1;transition:background .2s,border-color .2s,color .2s,transform .2s}
+    .nav a:hover,.nav .contact-link:hover{background:rgba(255,247,181,.1);border-color:var(--acid);color:var(--acid);transform:translateY(-2px)}
+    @media(max-width:800px){.nav{gap:8px}.nav a,.nav .contact-link{display:inline-flex!important;padding:8px 10px;font-size:11px}}
+    @media(max-width:520px){.brand{font-size:12px;letter-spacing:-.035em}.nav{gap:5px}.nav a,.nav .contact-link{display:inline-flex!important;padding:7px 8px;font-size:9px}}
   </style>
 </head>
 <body>
@@ -101,7 +107,7 @@
   </header>
   <main>
     <section class="hero wrap" id="inicio">
-      <div class="hero-copy"><div class="eyebrow">Portfolio audiovisual</div><h1>Combinando<br>puntos de <em>vista</em></h1><p class="intro">Soy Rafael Jesús Fernández Sánchez, estudiante de Comunicación y Creación Audiovisual.</p><p class="intro">Creador audiovisual y fotógrafo en formación.</p><div class="hero-actions"><a class="button" href="#proyectos">Ver proyectos <span class="arrow">↓</span></a><a class="text-link" href="#sobre-mi">Conoce mi trabajo </a></div></div>
+      <div class="hero-copy"><div class="eyebrow">Portfolio audiovisual</div><h1>Combinando<br>puntos de <em>vista</em></h1><p class="intro">Soy Rafael Jesús Fernández Sánchez, estudiante de Comunicación y Creación Audiovisual.</p><p class="intro">Creador audiovisual y fotógrafo en formación.</p></div>
       <div class="hero-art hero-photo" aria-label="Retrato del autor"><img src="media/DSC04007.JPEG" alt="Retrato del autor en una ventana de piedra"></div>
     </section>
     <div class="ticker" aria-label="Fotograma en movimiento"><div class="ticker-inner"><span class="ticker-frame"><span>DIRECCIÓN CREATIVA</span></span><span class="ticker-frame"><span>FOTOGRAFÍA</span></span><span class="ticker-frame"><span>VÍDEO</span></span><span class="ticker-frame"><span>CÁMARA</span></span><span class="ticker-frame"><span>CONTAR HISTORIAS</span></span><span class="ticker-frame" aria-hidden="true"><span>DIRECCIÓN CREATIVA</span></span><span class="ticker-frame" aria-hidden="true"><span>FOTOGRAFÍA</span></span><span class="ticker-frame" aria-hidden="true"><span>VÍDEO</span></span><span class="ticker-frame" aria-hidden="true"><span>CÁMARA</span></span><span class="ticker-frame" aria-hidden="true"><span>CONTAR HISTORIAS</span></span></div></div>
