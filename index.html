@@ -433,7 +433,42 @@
     .coin-reel .coin-reel-cell img{transition:none;transform:rotate(var(--coin-roll,0deg))}
     @media(max-width:520px){.coin-reel .ticker-frame{flex-basis:145px;width:145px;min-width:145px}}
     @media(prefers-reduced-motion:reduce){.coin-reel .coin-reel-cell img{transform:none!important}}
-</style>
+
+    /* Proyectos en formato escaparate: una pieza protagonista y navegación lateral */
+    #proyectos .project-carousel{position:relative;width:100%;margin:0 auto}
+    #proyectos .project-carousel .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;width:calc(100% - 116px);max-width:1180px;margin:0 auto}
+    #proyectos .project-carousel .project{grid-column:1!important;margin:0!important;min-width:0;animation:project-arrive .48s cubic-bezier(.2,.7,.2,1) both}
+    #proyectos .project-carousel .project .media{display:block;width:100%;aspect-ratio:16/9!important;border-radius:2px!important;overflow:hidden}
+    #proyectos .project-carousel .project .media img,
+    #proyectos .project-carousel .project .media video,
+    #proyectos .project-carousel .project .media .narrative-cover{width:100%;height:100%;object-fit:cover;display:block}
+    #proyectos .project-carousel .project-info{padding:20px 2px 0;align-items:flex-start}
+    #proyectos .project-carousel .project-title{font-size:clamp(25px,3vw,40px)}
+    #proyectos .project-arrow{position:absolute;z-index:2;top:43%;transform:translateY(-50%);width:48px;height:48px;border:1px solid rgba(250,240,230,.58);border-radius:50%;background:rgba(250,240,230,.08);color:#FAF0E6;font:400 27px/1 Arial,sans-serif;display:grid;place-items:center;cursor:pointer;transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease}
+    #proyectos .project-arrow-prev{left:0}
+    #proyectos .project-arrow-next{right:0}
+    #proyectos .project-arrow:hover{background:#FAF0E6;color:#1B2781;border-color:#FAF0E6;transform:translateY(-50%) scale(1.07)}
+    #proyectos .project-arrow:focus-visible{outline:2px solid #FAF0E6;outline-offset:4px}
+    #proyectos .project-arrow:disabled{opacity:.35;cursor:default}
+    #proyectos .count{font-variant-numeric:tabular-nums}
+    @keyframes project-arrive{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
+    @media(max-width:800px){
+      #proyectos .project-carousel .grid{width:calc(100% - 82px)}
+      #proyectos .project-arrow{width:38px;height:38px;font-size:23px}
+      #proyectos .project-arrow{top:40%}
+      #proyectos .project-carousel .project-info{gap:10px}
+    }
+    @media(max-width:520px){
+      #proyectos .project-carousel .grid{width:calc(100% - 58px)}
+      #proyectos .project-arrow{width:30px;height:30px;font-size:19px}
+      #proyectos .project-carousel .project .media{aspect-ratio:4/5!important}
+      #proyectos .project-carousel .project-info{display:block;padding-top:14px}
+      #proyectos .project-carousel .project-type{margin-top:8px;display:inline-block}
+      #proyectos .project-arrow{top:36%}
+    }
+    @media(prefers-reduced-motion:reduce){#proyectos .project-carousel .project{animation:none}}
+
+  </style>
 </head>
 <body>
   <header class="topbar wrap" id="top">
@@ -449,7 +484,7 @@
     <section class="work wrap" id="proyectos">
       <div class="section-head"><div><div class="eyebrow">Una selección de mi trabajo</div><h2>Proyectos <em>destacados.</em></h2></div><div class="count mono" id="project-count">— proyectos</div></div>
       <div class="filters" aria-label="Filtrar proyectos"><button class="filter active" data-filter="Todos">Todos</button><button class="filter" data-filter="Video">Video</button><button class="filter" data-filter="Fotografía">Fotografía</button><button class="filter" data-filter="Otros">Otros</button></div>
-      <div class="grid" id="project-grid"></div>
+      <div class="project-carousel" id="project-carousel"><button class="project-arrow project-arrow-prev" type="button" aria-label="Proyecto anterior">←</button><div class="grid" id="project-grid" aria-live="polite"></div><button class="project-arrow project-arrow-next" type="button" aria-label="Proyecto siguiente">→</button></div>
       <div class="project-detail" id="project-detail" aria-live="polite"><div class="project-detail-shell"><div class="project-detail-inner" id="project-detail-inner"></div></div></div>
       <p class="empty-note" hidden>No hay proyectos en esta categoría todavía.</p>
     </section>
@@ -485,7 +520,7 @@
       { title: 'Suso Sánchez · 25 años de música', type: 'Fotografía', year: '2024 · Palacio de Congresos de Badajoz', src: 'media/suso-sanchez-25-aniversario/DSC01460.jpg', gallery: ["media/suso-sanchez-25-aniversario/DSC01460.jpg","media/suso-sanchez-25-aniversario/DSC00558.jpg","media/suso-sanchez-25-aniversario/DSC00568.jpg","media/suso-sanchez-25-aniversario/DSC00585.jpg","media/suso-sanchez-25-aniversario/DSC00623.jpg","media/suso-sanchez-25-aniversario/DSC00645.jpg","media/suso-sanchez-25-aniversario/DSC00682.jpg","media/suso-sanchez-25-aniversario/DSC00732.jpg","media/suso-sanchez-25-aniversario/DSC00748.jpg","media/suso-sanchez-25-aniversario/DSC00757.jpg","media/suso-sanchez-25-aniversario/DSC00786.jpg","media/suso-sanchez-25-aniversario/DSC00986.jpg","media/suso-sanchez-25-aniversario/DSC00988.jpg","media/suso-sanchez-25-aniversario/DSC01122.jpg","media/suso-sanchez-25-aniversario/DSC01138.jpg","media/suso-sanchez-25-aniversario/DSC01162.jpg","media/suso-sanchez-25-aniversario/DSC01256.jpg","media/suso-sanchez-25-aniversario/DSC01277.jpg","media/suso-sanchez-25-aniversario/DSC01350.jpg","media/suso-sanchez-25-aniversario/DSC01412.jpg","media/suso-sanchez-25-aniversario/DSC01486.jpg"], description: 'El 28 de diciembre de 2024, el Palacio de Congresos de Badajoz acogió la celebración del 25 aniversario de la carrera musical de Suso Sánchez. Esta serie reúne algunos de los momentos más memorables de aquella noche.' },
     ];
     const grid=document.querySelector('#project-grid'), count=document.querySelector('#project-count'), detail=document.querySelector('#project-detail'), detailInner=document.querySelector('#project-detail-inner'), lightbox=document.querySelector('#lightbox'), lightboxContent=document.querySelector('#lightbox-content'), photoViewer=document.querySelector('#photo-viewer'), photoViewerImage=document.querySelector('#photo-viewer-image'), photoViewerCount=document.querySelector('#photo-viewer-count');
-    let activeGallery=[], activePhotoIndex=0, detailCloseToken=0;
+    let activeGallery=[], activePhotoIndex=0, detailCloseToken=0, activeProjects=[], currentProjectIndex=0;
     function startCrossfadeSequence(container,clips){
       if(!container||!clips.length)return;
       container.innerHTML='';
@@ -571,10 +606,19 @@
     }
     function render(filter='Todos'){
       closeProjectDetail();
-      const items=projects.filter(p=>filter==='Todos'||(filter==='Video'&&(p.type==='Video'||p.scenes))||(filter==='Otros'&&!['Video','Fotografía'].includes(p.type))||p.type===filter);
-      count.textContent=`${items.length} ${items.length===1?'proyecto':'proyectos'}`;
+      activeProjects=projects.filter(p=>filter==='Todos'||(filter==='Video'&&(p.type==='Video'||p.scenes))||(filter==='Otros'&&!['Video','Fotografía'].includes(p.type))||p.type===filter);
+      currentProjectIndex=0;
+      renderProjectSlide();
+    }
+    function renderProjectSlide(){
+      const items=activeProjects;
+      count.textContent=items.length?\u0060${currentProjectIndex+1} / ${items.length} proyectos\u0060:'0 proyectos';
       document.querySelector('.empty-note').hidden=items.length>0;
-      grid.innerHTML=items.map((p,i)=>`<article class="project ${p.title==='Suso Sánchez · 25 años de música'?'suso-project':p.title==='Sfera con Sfera'?'sfera-project':''}"><button class="media" data-index="${projects.indexOf(p)}" aria-label="Abrir ${p.title}">${p.posterClips?'<span class="narrative-cover" data-poster-clips="'+encodeURIComponent(JSON.stringify(p.posterClips))+'"></span>':p.posterVideo?'<span class="placeholder" data-poster-video="'+p.posterVideo+'"></span>':p.src?(p.type==='Video'?`<video src="${p.preview||p.src}" poster="${p.poster||''}" muted playsinline ${p.preview?'autoplay':''} ${p.previewStart!=null? `data-preview-start="${p.previewStart}" data-preview-end="${p.previewEnd}"`:p.preview?'loop':''} preload="${p.preview?'auto':'metadata'}"></video>`:`<img src="${p.src}" alt="${p.title}" loading="lazy">`):'<span class="placeholder"></span>'}<span class="media-hint">Ver proyecto <b>↗</b></span></button><div class="project-info"><div><div class="project-title">${p.title}</div><div class="project-meta">${p.year||''}</div></div><div class="project-type">${p.label||p.type||'Proyecto'}</div></div></article>`).join('');
+      const previous=document.querySelector('.project-arrow-prev');
+      const next=document.querySelector('.project-arrow-next');
+      previous.disabled=next.disabled=items.length<2;
+      previous.hidden=next.hidden=items.length<2;
+      grid.innerHTML=items.length?[items[currentProjectIndex]].map(p=>\u0060<article class="project ${p.title==='Suso Sánchez · 25 años de música'?'suso-project':p.title==='Sfera con Sfera'?'sfera-project':''}"><button class="media" data-index="${projects.indexOf(p)}" aria-label="Abrir ${p.title}">${p.posterClips?'<span class="narrative-cover" data-poster-clips="'+encodeURIComponent(JSON.stringify(p.posterClips))+'"></span>':p.posterVideo?'<span class="placeholder" data-poster-video="'+p.posterVideo+'"></span>':p.src?(p.type==='Video'?\u0060<video src="${p.preview||p.src}" poster="${p.poster||''}" muted playsinline ${p.preview?'autoplay':''} ${p.previewStart!=null? `data-preview-start="${p.previewStart}" data-preview-end="${p.previewEnd}"`:p.preview?'loop':''} preload="${p.preview?'auto':'metadata'}"></video>\u0060:`<img src="${p.src}" alt="${p.title}" loading="lazy">`):'<span class="placeholder"></span>'}<span class="media-hint">Ver proyecto <b>↗</b></span></button><div class="project-info"><div><div class="project-title">${p.title}</div><div class="project-meta">${p.year||''}</div></div><div class="project-type">${p.label||p.type||'Proyecto'}</div></div></article>\u0060).join(''):'';
       grid.querySelectorAll('.media').forEach(btn=>btn.addEventListener('click',()=>openProject(projects[Number(btn.dataset.index)])));
       grid.querySelectorAll('[data-poster-clips]').forEach(placeholder=>{const cover=document.createElement('span');cover.className='narrative-cover';cover.setAttribute('aria-label','Previews de las prácticas de Narrativas');placeholder.replaceWith(cover);startCrossfadeSequence(cover,JSON.parse(decodeURIComponent(placeholder.dataset.posterClips)));});
       grid.querySelectorAll('[data-poster-video]').forEach(placeholder=>{const video=document.createElement('video');video.src=placeholder.dataset.posterVideo;video.muted=true;video.playsInline=true;video.preload='auto';video.addEventListener('loadedmetadata',()=>{video.currentTime=Math.min(1.2,video.duration/3)},{once:true});video.addEventListener('seeked',()=>{try{const canvas=document.createElement('canvas');canvas.width=640;canvas.height=360;canvas.getContext('2d').drawImage(video,0,0,640,360);const img=document.createElement('img');img.src=canvas.toDataURL('image/jpeg',.88);img.alt='Fotograma de Donde hubo fuego';placeholder.replaceWith(img)}catch(e){}video.remove()},{once:true});video.addEventListener('error',()=>video.remove(),{once:true})});
@@ -584,6 +628,11 @@
         video.addEventListener('loadedmetadata',seekToStart,{once:true});
         video.addEventListener('timeupdate',()=>{if(video.currentTime>=end){video.currentTime=start;video.play()}});
       });
+    }
+    function stepProject(direction){
+      if(activeProjects.length<2)return;
+      currentProjectIndex=(currentProjectIndex+direction+activeProjects.length)%activeProjects.length;
+      renderProjectSlide();
     }
     function closeProjectDetail(returnToProjects=false){
       const token=++detailCloseToken;
@@ -686,7 +735,7 @@
     function stepPhoto(direction){showPhoto(activePhotoIndex+direction)}
     function closePhoto(){photoViewer.classList.remove('open');photoViewer.setAttribute('aria-hidden','true');photoViewerImage.removeAttribute('src');lightbox.classList.remove('open');document.body.style.overflow=''}
     function closeLightbox(){closePhoto();activeGallery=[];document.body.style.overflow=''}
-    document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.filter.active').classList.remove('active');b.classList.add('active');render(b.dataset.filter)}));
+    document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.filter.active').classList.remove('active');b.classList.add('active');render(b.dataset.filter)}));document.querySelector('.project-arrow-prev').addEventListener('click',()=>stepProject(-1));document.querySelector('.project-arrow-next').addEventListener('click',()=>stepProject(1));
     document.querySelector('.close').addEventListener('click',closePhoto);document.querySelector('.photo-viewer-close').addEventListener('click',closePhoto);document.querySelector('.photo-nav.prev').addEventListener('click',()=>stepPhoto(-1));document.querySelector('.photo-nav.next').addEventListener('click',()=>stepPhoto(1));lightbox.addEventListener('click',e=>{if(e.target===lightbox)closePhoto()});document.addEventListener('keydown',e=>{if(photoViewer.classList.contains('open')){if(e.key==='Escape')closePhoto();else if(e.key==='ArrowLeft')stepPhoto(-1);else if(e.key==='ArrowRight')stepPhoto(1)}else if(e.key==='Escape')closePhoto()});document.querySelector('#year').textContent=new Date().getFullYear();const coinTrack=document.querySelector('.coin-reel .ticker-inner');if(coinTrack&&!coinTrack.dataset.loopReady){coinTrack.innerHTML+=coinTrack.innerHTML;coinTrack.dataset.loopReady='true'}const tickers=[...document.querySelectorAll('.ticker')];let tickerFrame=0;function moveTicker(){tickers.forEach(ticker=>{const inner=ticker.querySelector('.ticker-inner');if(!inner)return;const half=inner.scrollWidth/2;const distance=half?((window.scrollY*(ticker.classList.contains('coin-reel')?.34:.22))%half):0;inner.style.transform=`translate3d(${-distance}px,0,0)`;if(ticker.classList.contains('coin-reel'))inner.querySelectorAll('.coin-reel-cell img').forEach((img,i)=>img.style.setProperty('--coin-roll',`${window.scrollY*(i%3===0?1.8:i%3===1?1.25:1.55)}deg`))});tickerFrame=0}window.addEventListener('scroll',()=>{if(!tickerFrame)tickerFrame=requestAnimationFrame(moveTicker)},{passive:true});moveTicker();const titleObserver=('IntersectionObserver'in window)?new IntersectionObserver(entries=>{entries.forEach(entry=>{entry.target.classList.toggle('title-in',entry.isIntersecting)})},{threshold:0,rootMargin:'100px 0px 100px 0px'}):null;function watchTitles(root=document){root.querySelectorAll('h1,.section-head h2,.about h2,.sixpelas h2,.contact h2,.project-detail-heading h2,.detail-player h3,.section-head .eyebrow,.about .eyebrow,.sixpelas .eyebrow,.contact .eyebrow,.project-detail-heading .eyebrow').forEach(el=>{if(titleObserver)titleObserver.observe(el);else el.classList.add('title-in')})}watchTitles();const sixPelasVideo=document.querySelector('#seis-pelas .sixpelas-backdrop video');
 if(sixPelasVideo){
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
