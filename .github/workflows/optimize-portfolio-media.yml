@@ -16,6 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
       - name: Install image tools
         run: |
           sudo apt-get update
@@ -44,18 +45,25 @@ jobs:
               image.save(target, "WEBP", quality=84, method=6)
           print(f"{source.name}: {source.stat().st_size} -> {target.stat().st_size} bytes")
           PY
-      - name: Reduce looping video previews
+      - name: Rebuild looping video previews at balanced quality
         run: |
-          for name in donde-hubo-fuego-hq mala-leche-hq si-no-lo-veo-no-lo-creo-hq cenizas-hq; do
-            file="media/previews/$name.mp4"
-            if [ -f "$file" ]; then
-              ffmpeg -y -i "$file" -vf "scale='min(640,iw)':-2" -an \
-                -c:v libx264 -preset medium -crf 29 -pix_fmt yuv420p \
-                -movflags +faststart "/tmp/$name.mp4"
-              mv "/tmp/$name.mp4" "$file"
-              echo "$name: $(du -h "$file" | cut -f1)"
-            fi
+          set -euo pipefail
+          hq_commit="56b1a3d9eac8c938d0f010853a9c4ab47c84ca55"
+
+          for name in donde-hubo-fuego mala-leche si-no-lo-veo-no-lo-creo; do
+            source="/tmp/$name-source.mp4"
+            git show "$hq_commit:media/previews/$name-hq.mp4" > "$source"
+            ffmpeg -y -i "$source" -vf "scale='min(960,iw)':-2" -an \
+              -c:v libx264 -preset medium -crf 22 -pix_fmt yuv420p \
+              -movflags +faststart "media/previews/$name-hq.mp4"
+            echo "$name preview: $(du -h "media/previews/$name-hq.mp4" | cut -f1)"
           done
+
+          ffmpeg -y -i "media/Cenizas.mp4" -t 8 \
+            -vf "scale='min(960,iw)':-2" -an \
+            -c:v libx264 -preset medium -crf 22 -pix_fmt yuv420p \
+            -movflags +faststart "media/previews/cenizas-hq.mp4"
+          echo "Cenizas preview: $(du -h media/previews/cenizas-hq.mp4 | cut -f1)"
       - name: Commit optimized media
         run: |
           git config user.name "github-actions[bot]"
