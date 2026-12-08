@@ -64,11 +64,19 @@ jobs:
             -c:v libx264 -preset medium -crf 22 -pix_fmt yuv420p \
             -movflags +faststart "media/previews/cenizas-hq.mp4"
           echo "Cenizas preview: $(du -h media/previews/cenizas-hq.mp4 | cut -f1)"
+      - name: Optimize Seis Pelas background video
+        run: |
+          ffmpeg -y -i "media/seis-pelas/Intro Seis Pelas.mp4" \
+            -vf "scale='min(1280,iw)':-2" -an \
+            -c:v libx264 -preset slow -crf 22 -profile:v high -level 4.1 \
+            -pix_fmt yuv420p -maxrate 4M -bufsize 8M \
+            -movflags +faststart "media/seis-pelas/Intro-Seis-Pelas-web.mp4"
+          echo "Seis Pelas background: $(du -h media/seis-pelas/Intro-Seis-Pelas-web.mp4 | cut -f1)"
       - name: Commit optimized media
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add media/suso-sanchez-25-aniversario/*.webp media/DSC04007.webp media/previews/*.mp4
+          git add media/suso-sanchez-25-aniversario/*.webp media/DSC04007.webp media/previews/*.mp4 media/seis-pelas/Intro-Seis-Pelas-web.mp4
           git commit -m "Optimize portfolio photos and video previews" || exit 0
           git pull --rebase origin main
           git push
