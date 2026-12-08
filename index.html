@@ -186,7 +186,7 @@
     }
     #seis-pelas.sixpelas:before{
       content:"";position:absolute;z-index:-1;
-      top:0;bottom:0;left:50%;width:100vw;
+      top:-118px;bottom:0;left:50%;width:100vw;
       transform:translateX(-50%);
       background:#1B2781;pointer-events:none;
     }
@@ -257,6 +257,31 @@
       transform-origin:center;
       box-shadow:0 10px 24px rgba(27,39,129,.12);
     }
+    /* En los vídeos, la cinta vuelve a formar parte del propio fotograma */
+    #proyectos .project .media:has(video):before,
+    #proyectos .project .media:has(video):after{
+      content:"";position:absolute;z-index:4;top:8px;width:62px;height:17px;
+      display:block;pointer-events:none;
+      background:repeating-linear-gradient(0deg,rgba(245,231,211,.9) 0 4px,rgba(225,207,181,.9) 4px 5px);
+      border:1px solid rgba(180,157,128,.22);
+      box-shadow:0 2px 4px rgba(27,39,129,.2);
+      opacity:.94;
+    }
+    #proyectos .project .media:has(video):before{
+      left:12%;transform:rotate(-5deg);
+      clip-path:polygon(2% 8%,96% 0,100% 80%,91% 100%,0 86%);
+    }
+    #proyectos .project .media:has(video):after{
+      right:12%;transform:rotate(4deg);
+      clip-path:polygon(0 15%,8% 0,100% 12%,94% 100%,3% 88%);
+    }
+    #proyectos .project:nth-child(3n+2) .media:has(video):before{left:18%;transform:rotate(3deg)}
+    #proyectos .project:nth-child(3n+2) .media:has(video):after{right:17%;transform:rotate(-6deg)}
+    @media(max-width:520px){
+      #proyectos .project .media:has(video):before,
+      #proyectos .project .media:has(video):after{width:49px;height:14px;top:7px}
+    }
+
     /* Cinta de carrocero en los controles: bordes imperfectos, tonos y giros variables */
     .button,.text-link,.nav .contact-link,.filter,.footer-top-button,
     .project-detail-close,.detail-back,.scene-preview-label{
