@@ -277,6 +277,7 @@
     .ticker:not(.coin-reel){
       position:relative;z-index:2;
       width:104%;max-width:none;margin-left:-2%;
+      margin-top:12px;margin-bottom:-12px;
       transform:rotate(-1.25deg);
       transform-origin:center;
       box-shadow:0 10px 24px rgba(27,39,129,.08);
@@ -327,7 +328,7 @@
     /* Los botones llevan pequeños trozos de cinta irregulares, como pegados a mano */
     #proyectos .project .media{overflow:hidden;box-shadow:0 9px 22px rgba(27,39,129,.09)}
     @media(max-width:520px){
-      .ticker:not(.coin-reel){transform:rotate(-1deg);width:106%;margin-left:-3%}
+      .ticker:not(.coin-reel){transform:rotate(-1deg);width:106%;margin-left:-3%;margin-top:12px;margin-bottom:-12px}
       .ticker.coin-reel{transform:rotate(1deg);width:106%;margin-left:-3%}
     }
     @media(prefers-reduced-motion:reduce){
