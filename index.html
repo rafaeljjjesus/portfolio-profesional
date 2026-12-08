@@ -38,7 +38,7 @@
     .project-detail-heading{max-width:760px}
     .project-detail-heading h2{font-size:clamp(28px,4vw,48px);font-weight:500;letter-spacing:-.05em;margin:0 0 12px}
     .project-detail-heading p{color:#59649B;font-size:15px;line-height:1.7;margin:0}
-    .project-detail-footer{display:flex;justify-content:flex-start;margin-top:38px;padding:20px 0 8px;border-top:1px solid var(--line)}.project-detail-close{display:inline-flex;align-items:center;gap:9px;padding:7px 0;border:0;border-bottom:1px solid rgba(27,39,129,.38);border-radius:0;background:transparent;color:var(--paper);font:600 12px var(--sans);cursor:pointer;transition:gap .2s ease,border-color .2s ease}.project-detail-close:before{content:'←';font-size:17px}.project-detail-close:hover{gap:15px;border-color:var(--paper)}
+    .project-detail-footer{display:flex;justify-content:center;margin-top:34px;padding:22px 0 8px;border-top:1px solid var(--line)}.project-detail-close{width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid rgba(27,39,129,.38);border-radius:50%;background:transparent;color:var(--paper);font:400 25px/1 var(--sans);cursor:pointer;transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease}.project-detail-close:hover{background:var(--paper);border-color:var(--paper);color:var(--ink);transform:translateY(-3px)}.project-detail-close:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
     .detail-back:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
     .photo-gallery{padding:0;gap:14px}
     .photo-gallery img{border-radius:2px;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
@@ -196,7 +196,7 @@
       { title: 'Sfera con Sfera', type: 'Fotografía', year: '2026 · Serie fotográfica', src: 'media/sfera-con-sfera/p8050002.jpg', gallery: ["media/sfera-con-sfera/p8050003.jpg","media/sfera-con-sfera/p8010404.jpg","media/sfera-con-sfera/dscn2623.jpg","media/sfera-con-sfera/p7310334.jpg","media/sfera-con-sfera/dscn2645.jpg","media/sfera-con-sfera/p8050002.jpg","media/sfera-con-sfera/p8010419.jpg","media/sfera-con-sfera/p8020528.jpg","media/sfera-con-sfera/p8020526.jpg","media/sfera-con-sfera/dscn2588.jpg","media/sfera-con-sfera/dscn2577.jpg","media/sfera-con-sfera/dscn2601.jpg"], description: 'Una reinterpretación fotográfica de Roma desde la mirada de quien acaba de llegar. El recorrido sigue la luz, del día a la noche, para recoger lo efímero de una visita que se quedó corta.' },
     ];
     const grid=document.querySelector('#project-grid'), count=document.querySelector('#project-count'), detail=document.querySelector('#project-detail'), detailInner=document.querySelector('#project-detail-inner'), lightbox=document.querySelector('#lightbox'), lightboxContent=document.querySelector('#lightbox-content'), photoViewer=document.querySelector('#photo-viewer'), photoViewerImage=document.querySelector('#photo-viewer-image'), photoViewerCount=document.querySelector('#photo-viewer-count');
-    let activeGallery=[], activePhotoIndex=0;
+    let activeGallery=[], activePhotoIndex=0, detailCloseToken=0;
     function startCrossfadeSequence(container,clips){
       if(!container||!clips.length)return;
       container.innerHTML='';
@@ -255,12 +255,23 @@
       });
     }
     function closeProjectDetail(){
+      const token=++detailCloseToken;
       detail.classList.remove('is-open');
-      detailInner.innerHTML='';
-      detail.dataset.project='';
+      const cleanup=()=>{
+        if(token!==detailCloseToken||detail.classList.contains('is-open'))return;
+        detailInner.innerHTML='';
+        detail.dataset.project='';
+        detail.removeEventListener('transitionend',onTransitionEnd);
+      };
+      const onTransitionEnd=event=>{
+        if(event.target===detail&&event.propertyName==='grid-template-rows')cleanup();
+      };
+      detail.addEventListener('transitionend',onTransitionEnd);
+      window.setTimeout(cleanup,650);
     }
     function openProject(p,scroll=true,force=false){
       if(!force&&detail.classList.contains('is-open')&&detail.dataset.project===p.title){closeProjectDetail();return}
+      detailCloseToken++;
       activeGallery=[];
       let content='';
       if(p.scenes){
@@ -271,7 +282,7 @@
       }else if(p.src){
         content='<div class="project-detail-head"><div class="project-detail-heading"><h2>'+p.title+'</h2><p>'+p.description+'</p><p class="project-meta">'+(p.year||'')+'</p></div></div>'+(p.type==='Video'?'<video src="'+p.src+'" controls autoplay playsinline style="width:100%;max-height:76vh;display:block"></video>':'<img src="'+p.src+'" alt="'+p.title+'" style="max-width:100%;display:block">');
       }else{return}
-      content+='<div class="project-detail-footer"><button class="project-detail-close" type="button">Volver a todos los proyectos</button></div>';
+      content+='<div class="project-detail-footer"><button class="project-detail-close" type="button" aria-label="Cerrar proyecto y volver a la lista" title="Volver a los proyectos">↑</button></div>';
       detailInner.innerHTML=content;
       watchTitles(detailInner);
       detail.dataset.project=p.title;
@@ -294,7 +305,8 @@
       if(scroll)requestAnimationFrame(()=>detail.scrollIntoView({behavior:'smooth',block:'start'}));
     }
     function showShort(scene,project){
-      detailInner.innerHTML='<div class="project-detail-head"><div class="project-detail-heading"><span class="eyebrow">Prácticas de Narrativas</span><h2>'+project.title+'</h2></div></div><div class="detail-player"><button class="detail-back" type="button">← Volver a las escenas</button><h3>'+scene.title+'</h3><p class="project-meta">'+scene.roles+'</p><video src="'+scene.src+'" controls autoplay playsinline></video></div><div class="project-detail-footer"><button class="project-detail-close" type="button">Volver a todos los proyectos</button></div>';
+      detailCloseToken++;
+      detailInner.innerHTML='<div class="project-detail-head"><div class="project-detail-heading"><span class="eyebrow">Prácticas de Narrativas</span><h2>'+project.title+'</h2></div></div><div class="detail-player"><button class="detail-back" type="button">← Volver a las escenas</button><h3>'+scene.title+'</h3><p class="project-meta">'+scene.roles+'</p><video src="'+scene.src+'" controls autoplay playsinline></video></div><div class="project-detail-footer"><button class="project-detail-close" type="button" aria-label="Cerrar proyecto y volver a la lista" title="Volver a los proyectos">↑</button></div>';
       watchTitles(detailInner);
       detail.querySelector('.project-detail-close').addEventListener('click',closeProjectDetail);
       detail.querySelector('.detail-back').addEventListener('click',()=>openProject(project,false,true));
