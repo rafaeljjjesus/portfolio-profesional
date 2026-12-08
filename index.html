@@ -180,11 +180,15 @@
       position:relative;isolation:isolate;
       padding:112px 0 118px;
       color:#FAF0E6;background:#1B2781;
-      box-shadow:0 0 0 100vmax #1B2781;
-      clip-path:inset(0 -100vmax);
-      border:0;
+      border:0;overflow:visible;
       grid-template-columns:.9fr 1.1fr;
       gap:8%;
+    }
+    #seis-pelas.sixpelas:before{
+      content:"";position:absolute;z-index:-1;
+      top:0;bottom:0;left:50%;width:100vw;
+      transform:translateX(-50%);
+      background:#1B2781;pointer-events:none;
     }
     #seis-pelas .eyebrow{color:rgba(250,240,230,.68)}
     #seis-pelas h2{
@@ -253,36 +257,31 @@
       transform-origin:center;
       box-shadow:0 10px 24px rgba(27,39,129,.12);
     }
-    /* Las tarjetas de proyecto se presentan como fotografías fijadas con cinta */
+    /* Las tarjetas parecen copias fotográficas sujetas con cinta de carrocero */
     #proyectos .project .media{
-      overflow:visible;
-      isolation:isolate;
+      overflow:visible;isolation:isolate;
       box-shadow:0 9px 22px rgba(27,39,129,.09);
     }
     #proyectos .project .media:before{
-      content:"";position:absolute;inset:0;z-index:4;
-      pointer-events:none;
-      background:
-        linear-gradient(135deg,transparent 36%,rgba(250,240,230,.88) 37% 63%,transparent 64%) top left/68px 42px no-repeat,
-        linear-gradient(45deg,transparent 36%,rgba(250,240,230,.88) 37% 63%,transparent 64%) top right/68px 42px no-repeat,
-        linear-gradient(45deg,transparent 36%,rgba(250,240,230,.88) 37% 63%,transparent 64%) bottom left/68px 42px no-repeat,
-        linear-gradient(135deg,transparent 36%,rgba(250,240,230,.88) 37% 63%,transparent 64%) bottom right/68px 42px no-repeat;
-      opacity:.92;
-      transition:opacity .25s ease;
-    }
-    #proyectos .project .media:after{
       content:"";position:absolute;inset:0;z-index:3;
       pointer-events:none;border:1px solid rgba(250,240,230,.28);
-      background:none;
     }
-    #proyectos .project .media:hover:before{opacity:1}
-    #proyectos .project .media-hint{z-index:5}
+    #proyectos .project .media:after{content:none}
+    #proyectos .project .photo-tape{
+      position:absolute;z-index:5;top:-10px;
+      width:76px;height:23px;display:block;
+      background:repeating-linear-gradient(0deg,rgba(250,240,230,.94) 0 5px,rgba(236,222,204,.94) 5px 6px);
+      border:1px solid rgba(180,157,128,.2);
+      box-shadow:0 2px 5px rgba(27,39,129,.12);
+      pointer-events:none;opacity:.96;
+    }
+    #proyectos .project .photo-tape-left{left:9%;transform:rotate(-7deg)}
+    #proyectos .project .photo-tape-right{right:9%;transform:rotate(6deg)}
+    #proyectos .project .media-hint{z-index:6}
     @media(max-width:520px){
       .ticker:not(.coin-reel){transform:rotate(-1deg);width:106%;margin-left:-3%}
       .ticker.coin-reel{transform:rotate(1deg);width:106%;margin-left:-3%}
-      #proyectos .project .media:before{
-        background-size:54px 34px,54px 34px,54px 34px,54px 34px;
-      }
+      #proyectos .project .photo-tape{width:62px;height:19px;top:-8px}
     }
     @media(prefers-reduced-motion:reduce){
       .ticker:not(.coin-reel),.ticker.coin-reel{transform:none}
@@ -383,7 +382,7 @@
       const items=projects.filter(p=>filter==='Todos'||(filter==='Video'&&(p.type==='Video'||p.scenes))||(filter==='Otros'&&!['Video','Fotografía'].includes(p.type))||p.type===filter);
       count.textContent=`${items.length} ${items.length===1?'proyecto':'proyectos'}`;
       document.querySelector('.empty-note').hidden=items.length>0;
-      grid.innerHTML=items.map((p,i)=>`<article class="project"><button class="media" data-index="${projects.indexOf(p)}" aria-label="Abrir ${p.title}">${p.posterClips?'<span class="narrative-cover" data-poster-clips="'+encodeURIComponent(JSON.stringify(p.posterClips))+'"></span>':p.posterVideo?'<span class="placeholder" data-poster-video="'+p.posterVideo+'"></span>':p.src?(p.type==='Video'?`<video src="${p.preview||p.src}" poster="${p.poster||''}" muted playsinline ${p.preview?'autoplay':''} ${p.previewStart!=null? `data-preview-start="${p.previewStart}" data-preview-end="${p.previewEnd}"`:p.preview?'loop':''} preload="${p.preview?'auto':'metadata'}"></video>`:`<img src="${p.src}" alt="${p.title}" loading="lazy">`):'<span class="placeholder"></span>'}<span class="media-hint">Ver proyecto <b>↗</b></span></button><div class="project-info"><div><div class="project-title">${p.title}</div><div class="project-meta">${p.year||''}</div></div><div class="project-type">${p.label||p.type||'Proyecto'}</div></div></article>`).join('');
+      grid.innerHTML=items.map((p,i)=>`<article class="project"><button class="media" data-index="${projects.indexOf(p)}" aria-label="Abrir ${p.title}">${p.posterClips?'<span class="narrative-cover" data-poster-clips="'+encodeURIComponent(JSON.stringify(p.posterClips))+'"></span>':p.posterVideo?'<span class="placeholder" data-poster-video="'+p.posterVideo+'"></span>':p.src?(p.type==='Video'?`<video src="${p.preview||p.src}" poster="${p.poster||''}" muted playsinline ${p.preview?'autoplay':''} ${p.previewStart!=null? `data-preview-start="${p.previewStart}" data-preview-end="${p.previewEnd}"`:p.preview?'loop':''} preload="${p.preview?'auto':'metadata'}"></video>`:`<img src="${p.src}" alt="${p.title}" loading="lazy">`):'<span class="placeholder"></span>'}<span class="photo-tape photo-tape-left" aria-hidden="true"></span><span class="photo-tape photo-tape-right" aria-hidden="true"></span><span class="media-hint">Ver proyecto <b>↗</b></span></button><div class="project-info"><div><div class="project-title">${p.title}</div><div class="project-meta">${p.year||''}</div></div><div class="project-type">${p.label||p.type||'Proyecto'}</div></div></article>`).join('');
       grid.querySelectorAll('.media').forEach(btn=>btn.addEventListener('click',()=>openProject(projects[Number(btn.dataset.index)])));
       grid.querySelectorAll('[data-poster-clips]').forEach(placeholder=>{const cover=document.createElement('span');cover.className='narrative-cover';cover.setAttribute('aria-label','Previews de las prácticas de Narrativas');placeholder.replaceWith(cover);startCrossfadeSequence(cover,JSON.parse(decodeURIComponent(placeholder.dataset.posterClips)));});
       grid.querySelectorAll('[data-poster-video]').forEach(placeholder=>{const video=document.createElement('video');video.src=placeholder.dataset.posterVideo;video.muted=true;video.playsInline=true;video.preload='auto';video.addEventListener('loadedmetadata',()=>{video.currentTime=Math.min(1.2,video.duration/3)},{once:true});video.addEventListener('seeked',()=>{try{const canvas=document.createElement('canvas');canvas.width=640;canvas.height=360;canvas.getContext('2d').drawImage(video,0,0,640,360);const img=document.createElement('img');img.src=canvas.toDataURL('image/jpeg',.88);img.alt='Fotograma de Donde hubo fuego';placeholder.replaceWith(img)}catch(e){}video.remove()},{once:true});video.addEventListener('error',()=>video.remove(),{once:true})});
@@ -396,19 +395,35 @@
     }
     function closeProjectDetail(returnToProjects=false){
       const token=++detailCloseToken;
-      detail.classList.remove('is-open');
-      if(returnToProjects)document.querySelector('#proyectos').scrollIntoView({behavior:'smooth',block:'start'});
-      const cleanup=()=>{
-        if(token!==detailCloseToken||detail.classList.contains('is-open'))return;
-        detailInner.innerHTML='';
-        detail.dataset.project='';
-        detail.removeEventListener('transitionend',onTransitionEnd);
+      const collapse=()=>{
+        if(token!==detailCloseToken||!detail.classList.contains('is-open'))return;
+        detail.classList.remove('is-open');
+        const cleanup=()=>{
+          if(token!==detailCloseToken||detail.classList.contains('is-open'))return;
+          detailInner.innerHTML='';
+          detail.dataset.project='';
+          detail.removeEventListener('transitionend',onTransitionEnd);
+        };
+        const onTransitionEnd=event=>{
+          if(event.target===detail&&event.propertyName==='grid-template-rows')cleanup();
+        };
+        detail.addEventListener('transitionend',onTransitionEnd);
+        window.setTimeout(cleanup,700);
       };
-      const onTransitionEnd=event=>{
-        if(event.target===detail&&event.propertyName==='grid-template-rows')cleanup();
-      };
-      detail.addEventListener('transitionend',onTransitionEnd);
-      window.setTimeout(cleanup,650);
+      if(returnToProjects){
+        const projects=document.querySelector('#proyectos');
+        const targetY=projects.getBoundingClientRect().top+window.scrollY-24;
+        let finished=false;
+        const finish=()=>{
+          if(finished)return;
+          finished=true;
+          window.removeEventListener('scrollend',finish);
+          collapse();
+        };
+        window.addEventListener('scrollend',finish,{once:true});
+        window.scrollTo({top:targetY,behavior:'smooth'});
+        window.setTimeout(finish,1400);
+      }else collapse();
     }
     function openProject(p,scroll=true,force=false){
       if(!force&&detail.classList.contains('is-open')&&detail.dataset.project===p.title){closeProjectDetail(true);return}
