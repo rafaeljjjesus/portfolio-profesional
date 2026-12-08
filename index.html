@@ -46,13 +46,7 @@
     /* Cinta de carrocero en las miniaturas de cada corto dentro del proyecto */
     .scene-preview{isolation:isolate}
     .scene-preview-media{z-index:0}
-    .scene-tape{position:absolute;z-index:2;width:76px;height:17px;background:rgba(232,214,188,.9);box-shadow:0 1px 2px rgba(16,21,47,.2);pointer-events:none}
-    .scene-tape.tl{top:8px;left:8px;transform:rotate(-39deg);clip-path:polygon(3% 12%,95% 0,100% 77%,90% 100%,0 86%)}
-    .scene-tape.tr{top:8px;right:8px;transform:rotate(39deg);clip-path:polygon(0 5%,93% 0,100% 83%,8% 100%)}
-    .scene-tape.bl{bottom:8px;left:8px;transform:rotate(39deg);clip-path:polygon(2% 0,100% 13%,94% 100%,0 86%)}
-    .scene-tape.br{bottom:8px;right:8px;transform:rotate(-39deg);clip-path:polygon(0 14%,91% 0,100% 88%,5% 100%)}
-    .scene-preview .scene-preview-label{z-index:3}
-    @media(max-width:520px){.scene-tape{width:58px;height:14px}.scene-tape.tl{top:6px;left:6px}.scene-tape.tr{top:6px;right:6px}.scene-tape.bl{bottom:6px;left:6px}.scene-tape.br{bottom:6px;right:6px}}
+    @media(max-width:520px){}
 
 
 
@@ -525,7 +519,7 @@
       activeGallery=[];
       let content='';
       if(p.scenes){
-        content='<div class="project-detail-head"><div class="project-detail-heading"><h2>'+p.title+'</h2><p>'+p.description+'</p><p class="project-meta">'+p.year+'</p></div></div><div class="narrative-scenes">'+p.scenes.map((scene,i)=>'<div class="scene-item"><h3>'+scene.title+'</h3><p class="project-meta">'+scene.roles+'</p><button class="scene-preview" data-scene-index="'+i+'" aria-label="Ver corto completo: '+scene.title+'"><span class="scene-preview-media"></span><span class="scene-tape tl"></span><span class="scene-tape tr"></span><span class="scene-tape bl"></span><span class="scene-tape br"></span><span class="scene-preview-label">Ver corto completo</span></button></div>').join('')+'</div>';
+        content='<div class="project-detail-head"><div class="project-detail-heading"><h2>'+p.title+'</h2><p>'+p.description+'</p><p class="project-meta">'+p.year+'</p></div></div><div class="narrative-scenes">'+p.scenes.map((scene,i)=>'<div class="scene-item"><h3>'+scene.title+'</h3><p class="project-meta">'+scene.roles+'</p><button class="scene-preview" data-scene-index="'+i+'" aria-label="Ver corto completo: '+scene.title+'"><span class="scene-preview-media"></span><span class="scene-preview-label">Ver corto completo</span></button></div>').join('')+'</div>';
       }else if(p.gallery){
         activeGallery=p.gallery;
         content='<div class="project-detail-head"><div class="project-detail-heading"><h2>'+p.title+'</h2><p>'+p.description+'</p><p class="project-meta">'+p.year+'</p></div></div><div class="photo-gallery">'+p.gallery.map((src,i)=>'<img src="'+src+'" alt="'+p.title+', fotografía '+(i+1)+'" loading="eager" tabindex="0" role="button" aria-label="Ampliar fotografía '+(i+1)+' de '+p.gallery.length+'">').join('')+'</div>';
