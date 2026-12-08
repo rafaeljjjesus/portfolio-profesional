@@ -253,11 +253,18 @@
     #seis-pelas .contact-handle{opacity:.72}
     #seis-pelas .sixpelas-links .contact-row:hover .contact-handle{color:#FAF0E6;opacity:1}
     @media(max-width:800px){
-      #seis-pelas .sixpelas-backdrop video{object-fit:cover;object-position:right center;transform:none}
+      #seis-pelas .sixpelas-backdrop{
+        top:-18px;bottom:auto;height:min(72vw,330px);
+      }
+      #seis-pelas .sixpelas-backdrop video{
+        object-fit:contain;object-position:center top;transform:none;
+      }
       #seis-pelas .sixpelas-backdrop:after{
-        background:
-          linear-gradient(90deg,rgba(27,39,129,.66) 0%,rgba(27,39,129,.43) 42%,rgba(27,39,129,.28) 100%),
-          rgba(27,39,129,.18);
+        background:linear-gradient(180deg,
+          rgba(27,39,129,.2) 0%,
+          rgba(27,39,129,.28) 48%,
+          rgba(27,39,129,.72) 78%,
+          #1B2781 100%);
       }
       #seis-pelas.sixpelas{grid-template-columns:1fr;gap:32px;padding:82px 0 88px}
       #seis-pelas h2{font-size:clamp(68px,13vw,100px)}
@@ -266,6 +273,7 @@
     }
     @media(max-width:520px){
       #seis-pelas.sixpelas{padding:72px 0 78px}
+      #seis-pelas .sixpelas-backdrop{height:min(76vw,310px)}
       #seis-pelas h2{font-size:clamp(64px,18vw,88px)}
       #seis-pelas .sixpelas-mark{width:124px;height:124px}
       #seis-pelas .sixpelas-copy p{font-size:17px;line-height:1.65}
