@@ -148,6 +148,95 @@
     .footer{position:relative;isolation:isolate;color:#FAF0E6;background:#1B2781;box-shadow:0 0 0 100vmax #1B2781;clip-path:inset(0 -100vmax)}
     .footer .footer-credit,.footer .footer-top-button,.footer .footer-signoff{color:#FAF0E6}
     .footer .footer-top-button{border-color:rgba(250,240,230,.45)}
+
+    /* Jerarquía visual: proyectos como segundo gran bloque del portfolio */
+    #proyectos.work{padding-top:128px;padding-bottom:132px}
+    #proyectos .section-head{margin-bottom:42px}
+    #proyectos .section-head h2{font-size:clamp(48px,6.2vw,82px)}
+    #proyectos .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:46px 28px}
+    #proyectos .project .media{aspect-ratio:16/9}
+    #proyectos .project-info{padding-top:17px}
+    #proyectos .project-title{font-size:19px}
+    #proyectos .media-hint{opacity:1;transform:translateY(0);background:#1B2781;color:#FAF0E6;padding:10px 13px}
+    #proyectos .media img,#proyectos .media video{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+    #proyectos .media:hover img,#proyectos .media:hover video{transform:scale(1.035)}
+    #proyectos .media:hover .media-hint{background:#FAF0E6;color:#1B2781}
+    @media(max-width:800px){
+      #proyectos.work{padding-top:86px;padding-bottom:92px}
+      #proyectos .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px}
+      #proyectos .project-title{font-size:16px}
+    }
+    @media(max-width:520px){
+      #proyectos.work{padding-top:72px;padding-bottom:76px}
+      #proyectos .section-head{margin-bottom:27px}
+      #proyectos .section-head h2{font-size:clamp(42px,11vw,58px)}
+      #proyectos .grid{grid-template-columns:1fr;gap:29px}
+      #proyectos .project-title{font-size:17px}
+      #proyectos .media-hint{left:10px;bottom:10px;padding:8px 10px;font-size:9px}
+    }
+
+    /* Seis Pelas: bloque propio, reconocible y claramente diferenciado */
+    #seis-pelas.sixpelas{
+      position:relative;isolation:isolate;
+      padding:112px 0 118px;
+      color:#FAF0E6;background:#1B2781;
+      box-shadow:0 0 0 100vmax #1B2781;
+      clip-path:inset(0 -100vmax);
+      border:0;
+      grid-template-columns:.9fr 1.1fr;
+      gap:8%;
+    }
+    #seis-pelas .eyebrow{color:rgba(250,240,230,.68)}
+    #seis-pelas h2{
+      max-width:none;color:#FAF0E6;
+      font-size:clamp(68px,9vw,126px);
+      letter-spacing:-.085em;line-height:.92;
+      margin-top:20px;
+    }
+    #seis-pelas h2 em{color:#FAF0E6}
+    #seis-pelas .sixpelas-mark{
+      width:clamp(145px,18vw,220px);
+      height:clamp(145px,18vw,220px);
+      margin-top:36px;
+      filter:drop-shadow(0 14px 22px rgba(0,0,0,.2));
+    }
+    #seis-pelas .sixpelas-mark img{
+      filter:brightness(0) saturate(100%) invert(94%) sepia(8%) saturate(340%) hue-rotate(326deg) brightness(105%) contrast(98%);
+    }
+    #seis-pelas .sixpelas-copy{max-width:760px;align-self:center}
+    #seis-pelas .sixpelas-copy p{
+      max-width:660px;color:rgba(250,240,230,.94);
+      font-size:clamp(19px,2.1vw,25px);
+      line-height:1.55;margin:0 0 42px;
+    }
+    #seis-pelas .sixpelas-links{border-top:1px solid rgba(250,240,230,.38)}
+    #seis-pelas .sixpelas-links .contact-row{
+      min-height:72px;border-bottom-color:rgba(250,240,230,.22);
+      color:#FAF0E6;padding:16px 5px;
+    }
+    #seis-pelas .sixpelas-links .contact-row:hover{
+      background:rgba(250,240,230,.08);color:#FAF0E6;
+      padding-left:13px;padding-right:13px;
+    }
+    #seis-pelas .contact-platform strong,
+    #seis-pelas .contact-handle,
+    #seis-pelas .contact-symbol{color:#FAF0E6}
+    #seis-pelas .contact-handle{opacity:.72}
+    #seis-pelas .sixpelas-links .contact-row:hover .contact-handle{color:#FAF0E6;opacity:1}
+    @media(max-width:800px){
+      #seis-pelas.sixpelas{grid-template-columns:1fr;gap:32px;padding:82px 0 88px}
+      #seis-pelas h2{font-size:clamp(68px,13vw,100px)}
+      #seis-pelas .sixpelas-mark{width:150px;height:150px;margin-top:25px}
+      #seis-pelas .sixpelas-copy p{font-size:19px;margin-bottom:30px}
+    }
+    @media(max-width:520px){
+      #seis-pelas.sixpelas{padding:72px 0 78px}
+      #seis-pelas h2{font-size:clamp(64px,18vw,88px)}
+      #seis-pelas .sixpelas-mark{width:124px;height:124px}
+      #seis-pelas .sixpelas-copy p{font-size:17px;line-height:1.65}
+      #seis-pelas .sixpelas-links .contact-row{min-height:64px}
+    }
+
 </style>
 </head>
 <body>
