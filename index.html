@@ -254,9 +254,10 @@
         video.addEventListener('timeupdate',()=>{if(video.currentTime>=end){video.currentTime=start;video.play()}});
       });
     }
-    function closeProjectDetail(){
+    function closeProjectDetail(returnToProjects=false){
       const token=++detailCloseToken;
       detail.classList.remove('is-open');
+      if(returnToProjects)document.querySelector('#proyectos').scrollIntoView({behavior:'smooth',block:'start'});
       const cleanup=()=>{
         if(token!==detailCloseToken||detail.classList.contains('is-open'))return;
         detailInner.innerHTML='';
@@ -270,7 +271,7 @@
       window.setTimeout(cleanup,650);
     }
     function openProject(p,scroll=true,force=false){
-      if(!force&&detail.classList.contains('is-open')&&detail.dataset.project===p.title){closeProjectDetail();return}
+      if(!force&&detail.classList.contains('is-open')&&detail.dataset.project===p.title){closeProjectDetail(true);return}
       detailCloseToken++;
       activeGallery=[];
       let content='';
@@ -287,7 +288,7 @@
       watchTitles(detailInner);
       detail.dataset.project=p.title;
       detail.classList.add('is-open');
-      detail.querySelector('.project-detail-close').addEventListener('click',closeProjectDetail);
+      detail.querySelector('.project-detail-close').addEventListener('click',()=>closeProjectDetail(true));
       if(p.scenes){
         detail.querySelectorAll('.scene-preview').forEach(button=>{
           const scene=p.scenes[Number(button.dataset.sceneIndex)],media=button.querySelector('.scene-preview-media');
