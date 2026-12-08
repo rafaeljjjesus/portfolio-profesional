@@ -437,36 +437,56 @@
     /* Proyectos en formato escaparate: una pieza protagonista y navegación lateral */
     #proyectos .project-carousel{position:relative;width:100%;margin:0 auto}
     #proyectos .project-carousel .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;width:calc(100% - 116px);max-width:1180px;margin:0 auto}
-    #proyectos .project-carousel .project{grid-column:1!important;margin:0!important;min-width:0;animation:project-arrive .48s cubic-bezier(.2,.7,.2,1) both}
+    #proyectos .project-carousel .project{grid-column:1!important;margin:0!important;min-width:0}
+    #proyectos .project-carousel .project-leave{opacity:0;transform:translateX(var(--slide-exit)) scale(.992);filter:blur(2px);transition:opacity .34s ease,transform .36s cubic-bezier(.22,.61,.36,1),filter .34s ease;pointer-events:none}
+    #proyectos .project-carousel .project-enter{opacity:0;transform:translateX(var(--slide-enter));filter:blur(2px)}
+    #proyectos .project-carousel .project-enter.is-entering{opacity:1;transform:translateX(0);filter:blur(0);transition:opacity .58s ease,transform .68s cubic-bezier(.16,1,.3,1),filter .58s ease}
+    #proyectos .project-carousel .grid.is-transitioning{pointer-events:none}
     #proyectos .project-carousel .project .media{display:block;width:100%;aspect-ratio:16/9!important;border-radius:2px!important;overflow:hidden}
     #proyectos .project-carousel .project .media img,
     #proyectos .project-carousel .project .media video,
     #proyectos .project-carousel .project .media .narrative-cover{width:100%;height:100%;object-fit:cover;display:block}
     #proyectos .project-carousel .project-info{padding:20px 2px 0;align-items:flex-start}
     #proyectos .project-carousel .project-title{font-size:clamp(25px,3vw,40px)}
-    #proyectos .project-arrow{position:absolute;z-index:2;top:43%;transform:translateY(-50%);width:48px;height:48px;border:1px solid rgba(250,240,230,.58);border-radius:50%;background:rgba(250,240,230,.08);color:#FAF0E6;font:400 27px/1 Arial,sans-serif;display:grid;place-items:center;cursor:pointer;transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease}
+    /* Un único lenguaje para las flechas: limpias, sin botones circulares */
+    #proyectos .project-arrow,.photo-viewer .photo-nav,.project-detail-close{
+      appearance:none;-webkit-appearance:none;display:grid;place-items:center;
+      padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;
+      color:inherit;font:400 34px/1 var(--sans);cursor:pointer;
+      transition:color .22s ease,transform .28s cubic-bezier(.16,1,.3,1),opacity .22s ease;
+    }
+    #proyectos .project-arrow{position:absolute;z-index:2;top:43%;width:48px;height:58px;color:#1B2781}
     #proyectos .project-arrow-prev{left:0}
     #proyectos .project-arrow-next{right:0}
-    #proyectos .project-arrow:hover{background:#FAF0E6;color:#1B2781;border-color:#FAF0E6;transform:translateY(-50%) scale(1.07)}
-    #proyectos .project-arrow:focus-visible{outline:2px solid #FAF0E6;outline-offset:4px}
-    #proyectos .project-arrow:disabled{opacity:.35;cursor:default}
+    #proyectos .project-arrow-prev:hover{transform:translate(-5px,-50%)}
+    #proyectos .project-arrow-next:hover{transform:translate(5px,-50%)}
+    #proyectos .project-arrow:focus-visible,.photo-viewer .photo-nav:focus-visible,.project-detail-close:focus-visible{outline:1px solid currentColor;outline-offset:5px}
+    #proyectos .project-arrow:disabled{opacity:.28;cursor:default}
+    #proyectos .project-arrow:disabled:hover{transform:translateY(-50%)}
+    .photo-viewer .photo-nav{position:absolute;top:50%;width:54px;height:64px;min-width:0;min-height:0;color:var(--ink);font-size:38px;transform:translateY(-50%)}
+    .photo-viewer .photo-nav.prev{left:clamp(12px,3vw,48px)}
+    .photo-viewer .photo-nav.next{right:clamp(12px,3vw,48px)}
+    .photo-viewer .photo-nav.prev:hover{transform:translate(-5px,-50%)}
+    .photo-viewer .photo-nav.next:hover{transform:translate(5px,-50%)}
+    .project-detail-close{width:48px;height:48px;color:var(--paper);font-size:30px}
+    .project-detail-close:hover{transform:translateY(-5px);color:var(--acid)}
     #proyectos .count{font-variant-numeric:tabular-nums}
     @keyframes project-arrive{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
     @media(max-width:800px){
       #proyectos .project-carousel .grid{width:calc(100% - 82px)}
-      #proyectos .project-arrow{width:38px;height:38px;font-size:23px}
+      #proyectos .project-arrow{width:38px;height:48px;font-size:29px}
       #proyectos .project-arrow{top:40%}
       #proyectos .project-carousel .project-info{gap:10px}
     }
     @media(max-width:520px){
       #proyectos .project-carousel .grid{width:calc(100% - 58px)}
-      #proyectos .project-arrow{width:30px;height:30px;font-size:19px}
+      #proyectos .project-arrow{width:30px;height:42px;font-size:25px}
       #proyectos .project-carousel .project .media{aspect-ratio:16/9!important}
       #proyectos .project-carousel .project-info{display:block;padding-top:14px}
       #proyectos .project-carousel .project-type{margin-top:8px;display:inline-block}
       #proyectos .project-arrow{top:36%}
     }
-    @media(prefers-reduced-motion:reduce){#proyectos .project-carousel .project{animation:none}}
+    @media(prefers-reduced-motion:reduce){#proyectos .project-carousel .project-leave,#proyectos .project-carousel .project-enter.is-entering{transition:none!important;filter:none!important;transform:none!important;opacity:1!important}}
 
   </style>
 </head>
@@ -610,7 +630,7 @@
       currentProjectIndex=0;
       renderProjectSlide();
     }
-    function renderProjectSlide(){
+    function renderProjectSlide(direction=1){
       const items=activeProjects;
       count.textContent=items.length?`${currentProjectIndex+1} / ${items.length} proyectos`:'0 proyectos';
       document.querySelector('.empty-note').hidden=items.length>0;
@@ -619,6 +639,8 @@
       previous.disabled=next.disabled=items.length<2;
       previous.hidden=next.hidden=items.length<2;
       grid.innerHTML=items.length?[items[currentProjectIndex]].map(p=>`<article class="project ${p.title==='Suso Sánchez · 25 años de música'?'suso-project':p.title==='Sfera con Sfera'?'sfera-project':''}"><button class="media" data-index="${projects.indexOf(p)}" aria-label="Abrir ${p.title}">${p.posterClips?'<span class="narrative-cover" data-poster-clips="'+encodeURIComponent(JSON.stringify(p.posterClips))+'"></span>':p.posterVideo?'<span class="placeholder" data-poster-video="'+p.posterVideo+'"></span>':p.src?(p.type==='Video'?`<video src="${p.preview||p.src}" poster="${p.poster||''}" muted playsinline ${p.preview?'autoplay':''} ${p.previewStart!=null? `data-preview-start="${p.previewStart}" data-preview-end="${p.previewEnd}"`:p.preview?'loop':''} preload="${p.preview?'auto':'metadata'}"></video>`:`<img src="${p.src}" alt="${p.title}" loading="lazy">`):'<span class="placeholder"></span>'}<span class="media-hint">Ver proyecto <b>↗</b></span></button><div class="project-info"><div><div class="project-title">${p.title}</div><div class="project-meta">${p.year||''}</div></div><div class="project-type">${p.label||p.type||'Proyecto'}</div></div></article>`).join(''):'';
+      const entering=grid.querySelector('.project');
+      if(entering&&direction){entering.classList.add('project-enter');entering.style.setProperty('--slide-enter',direction>0?'30px':'-30px');requestAnimationFrame(()=>entering.classList.add('is-entering'));window.setTimeout(()=>{entering.classList.remove('project-enter','is-entering');entering.style.removeProperty('--slide-enter')},760)}
       grid.querySelectorAll('.media').forEach(btn=>btn.addEventListener('click',()=>openProject(projects[Number(btn.dataset.index)])));
       grid.querySelectorAll('[data-poster-clips]').forEach(placeholder=>{const cover=document.createElement('span');cover.className='narrative-cover';cover.setAttribute('aria-label','Previews de las prácticas de Narrativas');placeholder.replaceWith(cover);startCrossfadeSequence(cover,JSON.parse(decodeURIComponent(placeholder.dataset.posterClips)));});
       grid.querySelectorAll('[data-poster-video]').forEach(placeholder=>{const video=document.createElement('video');video.src=placeholder.dataset.posterVideo;video.muted=true;video.playsInline=true;video.preload='auto';video.addEventListener('loadedmetadata',()=>{video.currentTime=Math.min(1.2,video.duration/3)},{once:true});video.addEventListener('seeked',()=>{try{const canvas=document.createElement('canvas');canvas.width=640;canvas.height=360;canvas.getContext('2d').drawImage(video,0,0,640,360);const img=document.createElement('img');img.src=canvas.toDataURL('image/jpeg',.88);img.alt='Fotograma de Donde hubo fuego';placeholder.replaceWith(img)}catch(e){}video.remove()},{once:true});video.addEventListener('error',()=>video.remove(),{once:true})});
@@ -630,9 +652,17 @@
       });
     }
     function stepProject(direction){
-      if(activeProjects.length<2)return;
-      currentProjectIndex=(currentProjectIndex+direction+activeProjects.length)%activeProjects.length;
-      renderProjectSlide();
+      if(activeProjects.length<2||grid.classList.contains('is-transitioning'))return;
+      const current=grid.querySelector('.project');
+      if(!current){currentProjectIndex=(currentProjectIndex+direction+activeProjects.length)%activeProjects.length;renderProjectSlide(direction);return}
+      grid.classList.add('is-transitioning');
+      current.style.setProperty('--slide-exit',direction>0?'-30px':'30px');
+      current.classList.add('project-leave');
+      window.setTimeout(()=>{
+        currentProjectIndex=(currentProjectIndex+direction+activeProjects.length)%activeProjects.length;
+        renderProjectSlide(direction);
+        grid.classList.remove('is-transitioning');
+      },360);
     }
     function closeProjectDetail(returnToProjects=false){
       const token=++detailCloseToken;
