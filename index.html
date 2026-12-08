@@ -290,12 +290,12 @@
 
     /* Cinta de carrocero en los controles: bordes imperfectos, tonos y giros variables */
     .button,.text-link,.nav .contact-link,.filter,.footer-top-button,
-    .project-detail-close,.detail-back,.scene-preview-label{
+    .project-detail-close,.detail-back{
       position:relative;isolation:isolate;
     }
     .button:before,.text-link:before,.nav .contact-link:before,
     .filter:before,.footer-top-button:before,.project-detail-close:before,
-    .detail-back:before,.scene-preview-label:before{
+    .detail-back:before:before{
       content:"";position:absolute;z-index:-1;pointer-events:none;
       left:12%;right:12%;top:-5px;height:9px;
       background:rgba(232,214,188,.78);
@@ -306,7 +306,7 @@
     }
     .button:after,.text-link:after,.nav .contact-link:after,
     .filter:after,.footer-top-button:after,.project-detail-close:after,
-    .detail-back:after,.scene-preview-label:after{
+    .detail-back:after:after{
       content:"";position:absolute;z-index:-1;pointer-events:none;
       left:25%;right:18%;bottom:-4px;height:7px;
       background:rgba(245,231,211,.72);
@@ -320,9 +320,8 @@
     .nav .contact-link:nth-child(3n):after{left:8%;right:28%;transform:rotate(-3deg);clip-path:polygon(5% 0,100% 18%,94% 100%,0 76%)}
     .button:hover:before,.text-link:hover:before,.nav .contact-link:hover:before,
     .filter:hover:before,.footer-top-button:hover:before,.project-detail-close:hover:before,
-    .detail-back:hover:before,.scene-preview-label:hover:before{transform:rotate(1.8deg) translateY(-2px)}
+    .detail-back:hover:before:hover:before{transform:rotate(1.8deg) translateY(-2px)}
     .button,.text-link,.nav .contact-link,.filter,.footer-top-button,.project-detail-close,.detail-back{z-index:0}
-    .scene-preview-label{display:inline-block}
     /* Los botones llevan pequeños trozos de cinta irregulares, como pegados a mano */
     #proyectos .project .media{overflow:hidden;box-shadow:0 9px 22px rgba(27,39,129,.09)}
     @media(max-width:520px){
