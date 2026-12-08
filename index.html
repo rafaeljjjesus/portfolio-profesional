@@ -198,15 +198,15 @@
     }
     #seis-pelas .sixpelas-backdrop video{
       position:absolute;inset:0;width:100%;height:100%;
-      object-fit:contain;object-position:right center;
-      filter:saturate(.9) contrast(1.04);
-      opacity:1;transform:scale(.94);transform-origin:right center;
+      object-fit:cover;object-position:right center;
+      filter:saturate(.84) contrast(1.02) brightness(.9);
+      opacity:1;transform:none;
     }
     #seis-pelas .sixpelas-backdrop:after{
       content:"";position:absolute;inset:0;
       background:
-        linear-gradient(90deg,#1B2781 0%,#1B2781 10%,rgba(27,39,129,.98) 20%,rgba(27,39,129,.91) 32%,rgba(27,39,129,.74) 45%,rgba(27,39,129,.48) 59%,rgba(27,39,129,.22) 74%,rgba(27,39,129,.08) 88%,rgba(27,39,129,.04) 100%),
-        linear-gradient(0deg,#1B2781 0%,rgba(27,39,129,.94) 10%,rgba(27,39,129,.62) 24%,rgba(27,39,129,.22) 42%,rgba(27,39,129,.08) 56%,rgba(27,39,129,.08) 76%,rgba(27,39,129,.28) 100%);
+        linear-gradient(90deg,rgba(27,39,129,.62) 0%,rgba(27,39,129,.46) 24%,rgba(27,39,129,.25) 52%,rgba(27,39,129,.2) 100%),
+        rgba(27,39,129,.16);
     }
     #seis-pelas>.sixpelas-backdrop~div{position:relative;z-index:1}
     #seis-pelas.sixpelas:before{
@@ -253,11 +253,11 @@
     #seis-pelas .contact-handle{opacity:.72}
     #seis-pelas .sixpelas-links .contact-row:hover .contact-handle{color:#FAF0E6;opacity:1}
     @media(max-width:800px){
-      #seis-pelas .sixpelas-backdrop video{object-fit:contain;object-position:right center;transform:scale(.94);transform-origin:right center}
+      #seis-pelas .sixpelas-backdrop video{object-fit:cover;object-position:right center;transform:none}
       #seis-pelas .sixpelas-backdrop:after{
         background:
-          linear-gradient(90deg,#1B2781 0%,rgba(27,39,129,.94) 22%,rgba(27,39,129,.78) 52%,rgba(27,39,129,.48) 100%),
-          linear-gradient(0deg,rgba(27,39,129,.55),rgba(27,39,129,.18) 55%,rgba(27,39,129,.42));
+          linear-gradient(90deg,rgba(27,39,129,.66) 0%,rgba(27,39,129,.43) 42%,rgba(27,39,129,.28) 100%),
+          rgba(27,39,129,.18);
       }
       #seis-pelas.sixpelas{grid-template-columns:1fr;gap:32px;padding:82px 0 88px}
       #seis-pelas h2{font-size:clamp(68px,13vw,100px)}
