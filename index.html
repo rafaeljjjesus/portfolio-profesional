@@ -392,20 +392,30 @@
 }
 
 
-    /* El desplegable de los proyectos mantiene esquinas rectas, como el resto del diseño */
-    .work .project-detail,.work .project-detail-shell,.work .project-detail-inner{border-radius:0!important}
+    /* El panel desplegable, incluida la galería de Suso, conserva esquinas cuadradas */
+    #proyectos .project-detail,
+    #proyectos .project-detail-shell,
+    #proyectos .project-detail-inner,
+    #proyectos .photo-gallery{border-radius:0!important}
 
-    /* El carrete de Seis Pelas recorre una pista duplicada para cerrar el bucle sin cortes */
+    /* Carrete de Seis Pelas: dos mitades idénticas y desplazamiento continuo */
     .coin-reel{overflow:hidden}
-    .coin-reel .ticker-inner{width:max-content;animation:coin-reel-loop 26s linear infinite;will-change:transform}
-    .coin-reel .ticker-frame{flex:0 0 170px;min-width:170px}
-    .coin-reel-cell img{animation:coin-reel-spin 3.2s linear infinite}
-    .coin-reel-cell:nth-child(3n) img{animation-duration:2.6s}
-    .coin-reel-cell:nth-child(3n + 1) img{animation-duration:3.8s}
+    .coin-reel .ticker-inner{
+      display:flex;flex-wrap:nowrap;gap:0;padding:0;
+      width:max-content;min-width:0;
+      animation:coin-reel-loop 26s linear infinite;
+      will-change:transform;
+    }
+    .coin-reel .ticker-frame{
+      box-sizing:border-box;flex:0 0 170px;width:170px;min-width:170px;
+    }
+    .coin-reel .ticker-frame:nth-child(3n) .coin-reel-cell img{animation-duration:2.6s}
+    .coin-reel .ticker-frame:nth-child(3n + 1) .coin-reel-cell img{animation-duration:3.8s}
+    .coin-reel .coin-reel-cell img{animation:coin-reel-spin 3.2s linear infinite}
     @keyframes coin-reel-loop{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
     @keyframes coin-reel-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-    @media(max-width:520px){.coin-reel .ticker-frame{flex-basis:145px;min-width:145px}}
-    @media(prefers-reduced-motion:reduce){.coin-reel .ticker-inner,.coin-reel-cell img{animation:none!important}}
+    @media(max-width:520px){.coin-reel .ticker-frame{flex-basis:145px;width:145px;min-width:145px}}
+    @media(prefers-reduced-motion:reduce){.coin-reel .ticker-inner,.coin-reel .coin-reel-cell img{animation:none!important}}
 </style>
 </head>
 <body>
