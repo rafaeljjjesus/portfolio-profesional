@@ -30,7 +30,7 @@
     /* En móvil, elimina por completo la fila de copiar: solo queda la fila de llamada */
     @media(max-width:800px){.contact-list>.contact-row.copy-phone-row{display:none!important}}
     /* Paneles de proyecto: un único sistema, integrado en la página */
-    .project-detail{display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-8px);transition:grid-template-rows .55s cubic-bezier(.2,.75,.25,1),opacity .4s ease,transform .55s cubic-bezier(.2,.75,.25,1);border-top:0 solid var(--line);margin-top:0}
+    .project-detail{display:grid;grid-template-rows:0fr;opacity:0;transform:translateY(-8px);transition:opacity .28s ease,transform .28s ease;border-top:0 solid var(--line);margin-top:0}
     .project-detail.is-open{grid-template-rows:1fr;opacity:1;transform:translateY(0);border-top-width:1px;margin-top:42px}
     .project-detail-shell{min-height:0;overflow:hidden}
     .project-detail-inner{padding:34px 0 12px}
@@ -41,8 +41,7 @@
     .project-detail-footer{display:flex;justify-content:center;margin-top:34px;padding:22px 0 8px;border-top:1px solid var(--line)}.project-detail-close{width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid rgba(27,39,129,.38);border-radius:50%;background:transparent;color:var(--paper);font:400 25px/1 var(--sans);cursor:pointer;transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease}.project-detail-close:hover{background:var(--paper);border-color:var(--paper);color:var(--ink);transform:translateY(-3px)}.project-detail-close:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
     .detail-back:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
     .photo-gallery{padding:0;gap:14px}
-    .photo-gallery img{border-radius:2px;background:#29346F;opacity:0;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
-    .photo-gallery img.is-loaded{opacity:1}
+    .photo-gallery img{border-radius:2px;background:#29346F;opacity:1;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease}
     .photo-gallery img:hover,.photo-gallery img:focus-visible{transform:translateY(-3px);opacity:.88;outline:none}
     /* Cinta de carrocero en las miniaturas de cada corto dentro del proyecto */
     .scene-preview{isolation:isolate}
@@ -332,7 +331,7 @@
   position:relative;isolation:isolate;
   background:#1B2781;color:#FAF0E6;
   padding:clamp(42px,6vw,82px) clamp(20px,3vw,42px);
-  margin-top:clamp(48px,7vw,92px);margin-bottom:clamp(48px,7vw,92px);
+  margin-top:0;margin-bottom:clamp(48px,7vw,92px);
   box-shadow:0 0 0 100vmax #1B2781;
   clip-path:inset(0 -100vmax);
 }
@@ -621,7 +620,7 @@
               img.src=img.dataset.src;
               observer.unobserve(img);
             });
-          },{rootMargin:'350px 0px'});
+          },{rootMargin:'160px 0px'});
           galleryImages.forEach(img=>galleryObserver.observe(img));
         }else{
           galleryImages.forEach(img=>{
