@@ -253,32 +253,29 @@
     #seis-pelas .contact-handle{opacity:.72}
     #seis-pelas .sixpelas-links .contact-row:hover .contact-handle{color:#FAF0E6;opacity:1}
     @media(max-width:800px){
-      /* En móvil, el vídeo pasa a ser una cabecera propia y deja de quedar detrás del título */
-      #seis-pelas.sixpelas{grid-template-columns:1fr;gap:26px;padding:0 0 88px}
+      /* En móvil, la intro vuelve a integrarse como fondo de toda la sección */
+      #seis-pelas.sixpelas{grid-template-columns:1fr;gap:26px;padding:76px 0 88px}
       #seis-pelas .sixpelas-backdrop{
-        position:relative;top:auto;bottom:auto;left:50%;
-        width:100vw;height:auto;max-height:260px;
-        aspect-ratio:16/9;transform:translateX(-50%);
-        overflow:hidden;background:#1B2781;
+        position:absolute;top:-18px;bottom:0;left:50%;
+        width:100vw;height:auto;max-height:none;aspect-ratio:auto;
+        transform:translateX(-50%);overflow:hidden;background:#1B2781;
       }
       #seis-pelas .sixpelas-backdrop video{
-        object-fit:contain;object-position:center center;transform:translateZ(0);
-        filter:none;will-change:auto;
+        object-fit:cover;object-position:center center;
+        filter:saturate(.76) brightness(.82);transform:none;will-change:auto;
       }
       #seis-pelas .sixpelas-backdrop:after{
         background:linear-gradient(180deg,
-          rgba(27,39,129,.04) 0%,
-          rgba(27,39,129,.12) 58%,
-          rgba(27,39,129,.62) 84%,
-          #1B2781 100%);
+          rgba(27,39,129,.62) 0%,
+          rgba(27,39,129,.70) 48%,
+          rgba(27,39,129,.84) 100%);
       }
       #seis-pelas h2{font-size:clamp(68px,13vw,100px)}
       #seis-pelas .sixpelas-mark{width:150px;height:150px;margin-top:25px}
       #seis-pelas .sixpelas-copy p{font-size:19px;margin-bottom:30px}
     }
     @media(max-width:520px){
-      #seis-pelas.sixpelas{padding:0 0 78px;gap:23px}
-      #seis-pelas .sixpelas-backdrop{max-height:230px}
+      #seis-pelas.sixpelas{padding:68px 0 78px;gap:23px}
       #seis-pelas h2{font-size:clamp(64px,18vw,88px)}
       #seis-pelas .sixpelas-mark{width:124px;height:124px}
       #seis-pelas .sixpelas-copy p{font-size:17px;line-height:1.65}
