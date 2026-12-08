@@ -1,0 +1,66 @@
+name: Optimize portfolio media
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/optimize-portfolio-media.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install image tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade Pillow
+      - name: Create optimized WebP photographs
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+
+          root = Path("media/suso-sanchez-25-aniversario")
+          for source in sorted(root.glob("*.jpg")):
+              target = source.with_suffix(".webp")
+              with Image.open(source) as image:
+                  image = image.convert("RGB")
+                  image.thumbnail((2000, 2000), Image.Resampling.LANCZOS)
+                  image.save(target, "WEBP", quality=82, method=6)
+              print(f"{source.name}: {source.stat().st_size} -> {target.stat().st_size} bytes")
+
+          source = Path("media/DSC04007.JPEG")
+          target = Path("media/DSC04007.webp")
+          with Image.open(source) as image:
+              image = image.convert("RGB")
+              image.thumbnail((2000, 2000), Image.Resampling.LANCZOS)
+              image.save(target, "WEBP", quality=84, method=6)
+          print(f"{source.name}: {source.stat().st_size} -> {target.stat().st_size} bytes")
+          PY
+      - name: Reduce looping video previews
+        run: |
+          for name in donde-hubo-fuego-hq mala-leche-hq si-no-lo-veo-no-lo-creo-hq cenizas-hq; do
+            file="media/previews/$name.mp4"
+            if [ -f "$file" ]; then
+              ffmpeg -y -i "$file" -vf "scale='min(640,iw)':-2" -an \
+                -c:v libx264 -preset medium -crf 29 -pix_fmt yuv420p \
+                -movflags +faststart "/tmp/$name.mp4"
+              mv "/tmp/$name.mp4" "$file"
+              echo "$name: $(du -h "$file" | cut -f1)"
+            fi
+          done
+      - name: Commit optimized media
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add media/suso-sanchez-25-aniversario/*.webp media/DSC04007.webp media/previews/*.mp4
+          git commit -m "Optimize portfolio photos and video previews" || exit 0
+          git pull --rebase origin main
+          git push
