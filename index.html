@@ -68,12 +68,12 @@
     @media(prefers-reduced-motion:reduce){.project-detail,.photo-gallery img,.photo-viewer,.photo-viewer>img,.detail-player{transition:none!important;animation:none!important}}
 
   
-    /* Una sola identidad de scrollbar para la página y todos los paneles */
-    *{scrollbar-width:thin;scrollbar-color:rgba(27,39,129,.38) transparent}
-    *::-webkit-scrollbar{width:7px;height:7px}
-    *::-webkit-scrollbar-track{background:transparent}
-    *::-webkit-scrollbar-thumb{background:rgba(27,39,129,.34);border:2px solid transparent;background-clip:padding-box;border-radius:99px}
-    *::-webkit-scrollbar-thumb:hover{background:rgba(27,39,129,.58);background-clip:padding-box}
+    /* Scrollbar única: fina, redondeada y visible en fondos claros y oscuros */
+    *{scrollbar-width:thin;scrollbar-color:rgba(89,100,155,.72) rgba(89,100,155,.16)}
+    *::-webkit-scrollbar{width:9px;height:9px}
+    *::-webkit-scrollbar-track{background:rgba(89,100,155,.16);border-radius:99px}
+    *::-webkit-scrollbar-thumb{background:rgba(89,100,155,.72);border:2px solid transparent;background-clip:padding-box;border-radius:99px}
+    *::-webkit-scrollbar-thumb:hover{background:rgba(27,39,129,.88);background-clip:padding-box}
 
   
     /* Aparición editorial de los títulos al entrar en pantalla */
@@ -200,12 +200,12 @@
       position:absolute;inset:0;width:100%;height:100%;
       object-fit:cover;object-position:48% 58%;
       filter:saturate(.9) contrast(1.04);
-      opacity:.96;transform:translate(20%,-7%) scale(.98);
+      opacity:.96;transform:translate(20%,-10%) scale(.98);
     }
     #seis-pelas .sixpelas-backdrop:after{
       content:"";position:absolute;inset:0;
       background:
-        linear-gradient(90deg,#1B2781 0%,#1B2781 12%,rgba(27,39,129,.94) 27%,rgba(27,39,129,.72) 45%,rgba(27,39,129,.3) 68%,rgba(27,39,129,.12) 100%),
+        linear-gradient(90deg,#1B2781 0%,#1B2781 10%,rgba(27,39,129,.98) 20%,rgba(27,39,129,.91) 32%,rgba(27,39,129,.74) 45%,rgba(27,39,129,.48) 59%,rgba(27,39,129,.22) 74%,rgba(27,39,129,.08) 88%,rgba(27,39,129,.04) 100%),
         linear-gradient(0deg,rgba(27,39,129,.42) 0%,rgba(27,39,129,.08) 32%,rgba(27,39,129,.08) 76%,rgba(27,39,129,.28) 100%);
     }
     #seis-pelas>.sixpelas-backdrop~div{position:relative;z-index:1}
@@ -253,7 +253,7 @@
     #seis-pelas .contact-handle{opacity:.72}
     #seis-pelas .sixpelas-links .contact-row:hover .contact-handle{color:#FAF0E6;opacity:1}
     @media(max-width:800px){
-      #seis-pelas .sixpelas-backdrop video{object-position:center 70%;transform:translate(14%,-6%) scale(.96)}
+      #seis-pelas .sixpelas-backdrop video{object-position:center 70%;transform:translate(14%,-9%) scale(.96)}
       #seis-pelas .sixpelas-backdrop:after{
         background:
           linear-gradient(90deg,#1B2781 0%,rgba(27,39,129,.94) 22%,rgba(27,39,129,.78) 52%,rgba(27,39,129,.48) 100%),
