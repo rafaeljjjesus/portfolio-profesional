@@ -43,6 +43,17 @@
     .photo-gallery{padding:0;gap:14px}
     .photo-gallery img{border-radius:2px;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
     .photo-gallery img:hover,.photo-gallery img:focus-visible{transform:translateY(-3px);opacity:.88;outline:none}
+    /* Esquineras de montaje: sujetan cada fotografía desde sus cuatro extremos */
+    .photo-mounted{position:relative;display:block;min-width:0;line-height:0}
+    .photo-mounted img{display:block;width:100%;height:100%;object-fit:cover;border-radius:2px;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+    .photo-mounted .photo-corner{position:absolute;z-index:2;width:22px;height:22px;pointer-events:none;border-color:#FAF0E6;border-style:solid;filter:drop-shadow(0 1px 2px rgba(16,21,47,.55))}
+    .photo-mounted .top-left{top:7px;left:7px;border-width:3px 0 0 3px}
+    .photo-mounted .top-right{top:7px;right:7px;border-width:3px 3px 0 0}
+    .photo-mounted .bottom-left{bottom:7px;left:7px;border-width:0 0 3px 3px}
+    .photo-mounted .bottom-right{bottom:7px;right:7px;border-width:0 3px 3px 0}
+    .photo-mounted img:hover,.photo-mounted img:focus-visible{transform:translateY(-3px);opacity:.88;outline:none}
+    @media(max-width:520px){.photo-mounted .photo-corner{width:17px;height:17px;border-width:2px}}
+
     .narrative-scenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
     .scene-item h3{font-size:20px;font-weight:500;margin:0 0 7px}
     .scene-preview{margin-top:14px;cursor:pointer}
@@ -409,6 +420,22 @@
         const token=++sequenceToken,old=active,next=1-active;
         const nextIndex=(index+1)%clips.length;
         const currentClip=clips[index],nextClip=clips[nextIndex];
+        // Dentro del mismo corto, saltamos al siguiente fragmento sin fundido.
+        if(currentClip.src===nextClip.src){
+          const video=players[old];
+          video.pause();
+          index=nextIndex;
+          const seek=()=>{
+            if(token!==sequenceToken)return;
+            video.play().catch(()=>{});
+            switching=false;
+          };
+          if(nextClip.start!=null&&Math.abs(video.currentTime-nextClip.start)>.12){
+            video.addEventListener('seeked',seek,{once:true});
+            try{video.currentTime=nextClip.start}catch(e){video.removeEventListener('seeked',seek);seek()}
+          }else seek();
+          return;
+        }
         players[old].pause();
         try{
           await prepare(players[next],nextClip);
@@ -499,7 +526,7 @@
         content='<div class="project-detail-head"><div class="project-detail-heading"><h2>'+p.title+'</h2><p>'+p.description+'</p><p class="project-meta">'+p.year+'</p></div></div><div class="narrative-scenes">'+p.scenes.map((scene,i)=>'<div class="scene-item"><h3>'+scene.title+'</h3><p class="project-meta">'+scene.roles+'</p><button class="scene-preview" data-scene-index="'+i+'" aria-label="Ver corto completo: '+scene.title+'"><span class="scene-preview-media"></span><span class="scene-preview-label">Ver corto completo</span></button></div>').join('')+'</div>';
       }else if(p.gallery){
         activeGallery=p.gallery;
-        content='<div class="project-detail-head"><div class="project-detail-heading"><h2>'+p.title+'</h2><p>'+p.description+'</p><p class="project-meta">'+p.year+'</p></div></div><div class="photo-gallery">'+p.gallery.map((src,i)=>'<img src="'+src+'" alt="'+p.title+', fotografía '+(i+1)+'" loading="eager" tabindex="0" role="button" aria-label="Ampliar fotografía '+(i+1)+' de '+p.gallery.length+'">').join('')+'</div>';
+        content='<div class="project-detail-head"><div class="project-detail-heading"><h2>'+p.title+'</h2><p>'+p.description+'</p><p class="project-meta">'+p.year+'</p></div></div><div class="photo-gallery">'+p.gallery.map((src,i)=>'<div class="photo-mounted"><span class="photo-corner top-left"></span><span class="photo-corner top-right"></span><span class="photo-corner bottom-left"></span><span class="photo-corner bottom-right"></span><img src="'+src+'" alt="'+p.title+', fotografía '+(i+1)+'" loading="eager" tabindex="0" role="button" aria-label="Ampliar fotografía '+(i+1)+' de '+p.gallery.length+'"></div>').join('')+'</div>';
       }else if(p.src){
         content='<div class="project-detail-head"><div class="project-detail-heading"><h2>'+p.title+'</h2><p>'+p.description+'</p><p class="project-meta">'+(p.year||'')+'</p></div></div>'+(p.type==='Video'?'<video src="'+p.src+'" controls autoplay playsinline style="width:100%;max-height:76vh;display:block"></video>':'<img src="'+p.src+'" alt="'+p.title+'" style="max-width:100%;display:block">');
       }else{return}
