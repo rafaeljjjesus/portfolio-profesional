@@ -1,0 +1,37 @@
+name: Create Cenizas preview
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/create-cenizas-preview.yml"
+      - "media/Cenizas.mp4"
+
+permissions:
+  contents: write
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Encode 8-second looping preview
+        run: |
+          mkdir -p media/previews
+          ffmpeg -y -ss 0 -i media/Cenizas.mp4 -t 8 \
+            -vf "scale='min(1280,iw)':-2:force_original_aspect_ratio=decrease" \
+            -an -c:v libx264 -preset medium -crf 25 -pix_fmt yuv420p \
+            -movflags +faststart media/previews/cenizas-hq.mp4
+      - name: Commit preview
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add media/previews/cenizas-hq.mp4
+          git commit -m "Add looping preview for Cenizas" || exit 0
+          git push
