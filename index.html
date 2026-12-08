@@ -186,7 +186,7 @@
     }
     #seis-pelas.sixpelas:before{
       content:"";position:absolute;z-index:-1;
-      top:-118px;bottom:0;left:50%;width:100vw;
+      top:-18px;bottom:0;left:50%;width:100vw;
       transform:translateX(-50%);
       background:#1B2781;pointer-events:none;
     }
@@ -257,29 +257,28 @@
       transform-origin:center;
       box-shadow:0 10px 24px rgba(27,39,129,.12);
     }
-    /* En los vídeos, la cinta vuelve a formar parte del propio fotograma */
+    /* Cinta en los fotogramas: misma textura irregular que en los botones */
     #proyectos .project .media:has(video):before,
     #proyectos .project .media:has(video):after{
-      content:"";position:absolute;z-index:4;top:8px;width:62px;height:17px;
-      display:block;pointer-events:none;
-      background:repeating-linear-gradient(0deg,rgba(245,231,211,.9) 0 4px,rgba(225,207,181,.9) 4px 5px);
-      border:1px solid rgba(180,157,128,.22);
-      box-shadow:0 2px 4px rgba(27,39,129,.2);
-      opacity:.94;
+      content:"";position:absolute;z-index:4;pointer-events:none;
+      width:58px;height:11px;top:9px;
+      background:rgba(232,214,188,.86);
+      box-shadow:0 1px 2px rgba(27,39,129,.18);
+      opacity:.92;
+      clip-path:polygon(2% 12%,96% 0,100% 72%,92% 100%,5% 88%,0 35%);
     }
-    #proyectos .project .media:has(video):before{
-      left:12%;transform:rotate(-5deg);
-      clip-path:polygon(2% 8%,96% 0,100% 80%,91% 100%,0 86%);
-    }
+    #proyectos .project .media:has(video):before{left:12%;transform:rotate(-2.8deg)}
     #proyectos .project .media:has(video):after{
-      right:12%;transform:rotate(4deg);
-      clip-path:polygon(0 15%,8% 0,100% 12%,94% 100%,3% 88%);
+      right:12%;top:10px;width:52px;height:9px;
+      background:rgba(245,231,211,.82);
+      clip-path:polygon(0 20%,8% 0,96% 18%,100% 78%,4% 100%);
+      transform:rotate(2.1deg);
     }
-    #proyectos .project:nth-child(3n+2) .media:has(video):before{left:18%;transform:rotate(3deg)}
-    #proyectos .project:nth-child(3n+2) .media:has(video):after{right:17%;transform:rotate(-6deg)}
+    #proyectos .project:nth-child(3n+2) .media:has(video):before{left:18%;transform:rotate(3.4deg)}
+    #proyectos .project:nth-child(3n+2) .media:has(video):after{right:17%;transform:rotate(-3deg)}
     @media(max-width:520px){
-      #proyectos .project .media:has(video):before,
-      #proyectos .project .media:has(video):after{width:49px;height:14px;top:7px}
+      #proyectos .project .media:has(video):before{width:49px;height:9px;top:7px}
+      #proyectos .project .media:has(video):after{width:44px;height:8px;top:8px}
     }
 
     /* Cinta de carrocero en los controles: bordes imperfectos, tonos y giros variables */
@@ -379,43 +378,69 @@
     function startCrossfadeSequence(container,clips){
       if(!container||!clips.length)return;
       container.innerHTML='';
-      const players=[0,1].map(()=>{const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .65s ease';container.appendChild(v);return v});
-      let index=0,active=0,switching=false;
-      function loadClip(video,clip){
-        video.pause();video.src=clip.src;video.load();
-        const ready=()=>{if(clip.start!=null)video.currentTime=clip.start;video.play().catch(()=>{});};
-        if(video.readyState>=1)ready();else video.addEventListener('loadedmetadata',ready,{once:true});
+      const players=[0,1].map(()=>{
+        const v=document.createElement('video');
+        v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';
+        v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .65s ease';
+        container.appendChild(v);return v;
+      });
+      let index=0,active=0,switching=false,sequenceToken=0;
+      function prepare(video,clip){
+        return new Promise((resolve,reject)=>{
+          let settled=false;
+          const done=()=>{if(settled)return;settled=true;video.removeEventListener('canplay',onReady);video.removeEventListener('error',onError);resolve();};
+          const onReady=()=>{
+            if(clip.start!=null&&Math.abs(video.currentTime-clip.start)>.15){
+              const onSeek=()=>{video.removeEventListener('seeked',onSeek);done();};
+              video.addEventListener('seeked',onSeek,{once:true});
+              try{video.currentTime=clip.start}catch(e){video.removeEventListener('seeked',onSeek);done()}
+            }else done();
+          };
+          const onError=()=>{if(settled)return;settled=true;video.removeEventListener('canplay',onReady);reject(new Error('No se pudo cargar el preview'))};
+          video.pause();video.style.opacity='0';video.src=clip.src;video.load();
+          video.addEventListener('canplay',onReady);
+          video.addEventListener('error',onError,{once:true});
+          if(video.readyState>=3)onReady();
+        });
       }
-      function advance(){
+      async function advance(){
         if(switching)return;
-        const old=active,next=1-active,nextIndex=(index+1)%clips.length;
-        const currentClip=clips[index],nextClip=clips[nextIndex];
-        if(currentClip.src===nextClip.src){
-          index=nextIndex;
-          const video=players[active];
-          video.currentTime=nextClip.start||0;
-          video.play().catch(()=>{});
-          return;
-        }
         switching=true;
-        const finish=()=>{
-          players[old].removeEventListener('ended',finish);
-          if(segmentCheck)players[old].removeEventListener('timeupdate',segmentCheck);
-          players[old].pause();active=next;index=nextIndex;switching=false;
-        };
-        let segmentCheck=null;
-        players[old].addEventListener('ended',finish,{once:true});
-        if(currentClip.end!=null){segmentCheck=()=>{if(players[old].currentTime>=currentClip.end){players[old].pause();finish();}};players[old].addEventListener('timeupdate',segmentCheck);}
-        loadClip(players[next],nextClip);
-        players[next].style.opacity='1';players[old].style.opacity='0';
+        const token=++sequenceToken,old=active,next=1-active;
+        const nextIndex=(index+1)%clips.length;
+        const currentClip=clips[index],nextClip=clips[nextIndex];
+        players[old].pause();
+        try{
+          await prepare(players[next],nextClip);
+          if(token!==sequenceToken)return;
+          await players[next].play();
+          if(token!==sequenceToken)return;
+          players[next].style.opacity='1';
+          players[old].style.opacity='0';
+          window.setTimeout(()=>{
+            if(token!==sequenceToken)return;
+            players[old].pause();
+            active=next;index=nextIndex;switching=false;
+          },700);
+        }catch(error){
+          if(token!==sequenceToken)return;
+          players[old].style.opacity='1';
+          switching=false;
+          window.setTimeout(advance,900);
+        }
       }
       players.forEach((video,playerIndex)=>video.addEventListener('timeupdate',()=>{
         if(switching||active!==playerIndex)return;
-        const clip=clips[index],remaining=clip.end!=null?clip.end-video.currentTime:video.duration-video.currentTime;
-        if(remaining<=.12)advance();
+        const clip=clips[index];
+        const remaining=clip.end!=null?clip.end-video.currentTime:video.duration-video.currentTime;
+        if(Number.isFinite(remaining)&&remaining<=.22)advance();
       }));
-      players.forEach(video=>video.addEventListener('ended',()=>{if(!switching)advance()}));
-      loadClip(players[0],clips[0]);players[0].style.opacity='1';
+      players.forEach((video,playerIndex)=>video.addEventListener('ended',()=>{
+        if(!switching&&active===playerIndex)advance();
+      }));
+      prepare(players[0],clips[0]).then(()=>{
+        players[0].play().then(()=>{players[0].style.opacity='1'}).catch(()=>{players[0].style.opacity='1'});
+      }).catch(()=>{});
     }
     function render(filter='Todos'){
       closeProjectDetail();
