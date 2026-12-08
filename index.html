@@ -461,7 +461,7 @@
     @media(max-width:520px){
       #proyectos .project-carousel .grid{width:calc(100% - 58px)}
       #proyectos .project-arrow{width:30px;height:30px;font-size:19px}
-      #proyectos .project-carousel .project .media{aspect-ratio:4/5!important}
+      #proyectos .project-carousel .project .media{aspect-ratio:16/9!important}
       #proyectos .project-carousel .project-info{display:block;padding-top:14px}
       #proyectos .project-carousel .project-type{margin-top:8px;display:inline-block}
       #proyectos .project-arrow{top:36%}
@@ -612,13 +612,13 @@
     }
     function renderProjectSlide(){
       const items=activeProjects;
-      count.textContent=items.length?\u0060${currentProjectIndex+1} / ${items.length} proyectos\u0060:'0 proyectos';
+      count.textContent=items.length?`${currentProjectIndex+1} / ${items.length} proyectos`:'0 proyectos';
       document.querySelector('.empty-note').hidden=items.length>0;
       const previous=document.querySelector('.project-arrow-prev');
       const next=document.querySelector('.project-arrow-next');
       previous.disabled=next.disabled=items.length<2;
       previous.hidden=next.hidden=items.length<2;
-      grid.innerHTML=items.length?[items[currentProjectIndex]].map(p=>\u0060<article class="project ${p.title==='Suso Sánchez · 25 años de música'?'suso-project':p.title==='Sfera con Sfera'?'sfera-project':''}"><button class="media" data-index="${projects.indexOf(p)}" aria-label="Abrir ${p.title}">${p.posterClips?'<span class="narrative-cover" data-poster-clips="'+encodeURIComponent(JSON.stringify(p.posterClips))+'"></span>':p.posterVideo?'<span class="placeholder" data-poster-video="'+p.posterVideo+'"></span>':p.src?(p.type==='Video'?\u0060<video src="${p.preview||p.src}" poster="${p.poster||''}" muted playsinline ${p.preview?'autoplay':''} ${p.previewStart!=null? `data-preview-start="${p.previewStart}" data-preview-end="${p.previewEnd}"`:p.preview?'loop':''} preload="${p.preview?'auto':'metadata'}"></video>\u0060:`<img src="${p.src}" alt="${p.title}" loading="lazy">`):'<span class="placeholder"></span>'}<span class="media-hint">Ver proyecto <b>↗</b></span></button><div class="project-info"><div><div class="project-title">${p.title}</div><div class="project-meta">${p.year||''}</div></div><div class="project-type">${p.label||p.type||'Proyecto'}</div></div></article>\u0060).join(''):'';
+      grid.innerHTML=items.length?[items[currentProjectIndex]].map(p=>`<article class="project ${p.title==='Suso Sánchez · 25 años de música'?'suso-project':p.title==='Sfera con Sfera'?'sfera-project':''}"><button class="media" data-index="${projects.indexOf(p)}" aria-label="Abrir ${p.title}">${p.posterClips?'<span class="narrative-cover" data-poster-clips="'+encodeURIComponent(JSON.stringify(p.posterClips))+'"></span>':p.posterVideo?'<span class="placeholder" data-poster-video="'+p.posterVideo+'"></span>':p.src?(p.type==='Video'?`<video src="${p.preview||p.src}" poster="${p.poster||''}" muted playsinline ${p.preview?'autoplay':''} ${p.previewStart!=null? `data-preview-start="${p.previewStart}" data-preview-end="${p.previewEnd}"`:p.preview?'loop':''} preload="${p.preview?'auto':'metadata'}"></video>`:`<img src="${p.src}" alt="${p.title}" loading="lazy">`):'<span class="placeholder"></span>'}<span class="media-hint">Ver proyecto <b>↗</b></span></button><div class="project-info"><div><div class="project-title">${p.title}</div><div class="project-meta">${p.year||''}</div></div><div class="project-type">${p.label||p.type||'Proyecto'}</div></div></article>`).join(''):'';
       grid.querySelectorAll('.media').forEach(btn=>btn.addEventListener('click',()=>openProject(projects[Number(btn.dataset.index)])));
       grid.querySelectorAll('[data-poster-clips]').forEach(placeholder=>{const cover=document.createElement('span');cover.className='narrative-cover';cover.setAttribute('aria-label','Previews de las prácticas de Narrativas');placeholder.replaceWith(cover);startCrossfadeSequence(cover,JSON.parse(decodeURIComponent(placeholder.dataset.posterClips)));});
       grid.querySelectorAll('[data-poster-video]').forEach(placeholder=>{const video=document.createElement('video');video.src=placeholder.dataset.posterVideo;video.muted=true;video.playsInline=true;video.preload='auto';video.addEventListener('loadedmetadata',()=>{video.currentTime=Math.min(1.2,video.duration/3)},{once:true});video.addEventListener('seeked',()=>{try{const canvas=document.createElement('canvas');canvas.width=640;canvas.height=360;canvas.getContext('2d').drawImage(video,0,0,640,360);const img=document.createElement('img');img.src=canvas.toDataURL('image/jpeg',.88);img.alt='Fotograma de Donde hubo fuego';placeholder.replaceWith(img)}catch(e){}video.remove()},{once:true});video.addEventListener('error',()=>video.remove(),{once:true})});
