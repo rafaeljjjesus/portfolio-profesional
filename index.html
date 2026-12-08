@@ -257,31 +257,46 @@
       transform-origin:center;
       box-shadow:0 10px 24px rgba(27,39,129,.12);
     }
-    /* Las tarjetas parecen copias fotográficas sujetas con cinta de carrocero */
-    #proyectos .project .media{
-      overflow:visible;isolation:isolate;
-      box-shadow:0 9px 22px rgba(27,39,129,.09);
+    /* Cinta de carrocero en los controles: bordes imperfectos, tonos y giros variables */
+    .button,.text-link,.nav .contact-link,.filter,.footer-top-button,
+    .project-detail-close,.detail-back,.scene-preview-label{
+      position:relative;isolation:isolate;
     }
-    #proyectos .project .media:before{
-      content:"";position:absolute;inset:0;z-index:3;
-      pointer-events:none;border:1px solid rgba(250,240,230,.28);
+    .button:before,.text-link:before,.nav .contact-link:before,
+    .filter:before,.footer-top-button:before,.project-detail-close:before,
+    .detail-back:before,.scene-preview-label:before{
+      content:"";position:absolute;z-index:-1;pointer-events:none;
+      left:12%;right:12%;top:-5px;height:9px;
+      background:rgba(232,214,188,.78);
+      clip-path:polygon(2% 12%,96% 0,100% 72%,92% 100%,5% 88%,0 35%);
+      transform:rotate(-2.8deg);
+      box-shadow:0 1px 2px rgba(27,39,129,.12);
+      opacity:.9;
     }
-    #proyectos .project .media:after{content:none}
-    #proyectos .project .photo-tape{
-      position:absolute;z-index:5;top:-10px;
-      width:76px;height:23px;display:block;
-      background:repeating-linear-gradient(0deg,rgba(250,240,230,.94) 0 5px,rgba(236,222,204,.94) 5px 6px);
-      border:1px solid rgba(180,157,128,.2);
-      box-shadow:0 2px 5px rgba(27,39,129,.12);
-      pointer-events:none;opacity:.96;
+    .button:after,.text-link:after,.nav .contact-link:after,
+    .filter:after,.footer-top-button:after,.project-detail-close:after,
+    .detail-back:after,.scene-preview-label:after{
+      content:"";position:absolute;z-index:-1;pointer-events:none;
+      left:25%;right:18%;bottom:-4px;height:7px;
+      background:rgba(245,231,211,.72);
+      clip-path:polygon(0 20%,8% 0,96% 18%,100% 78%,4% 100%);
+      transform:rotate(2.1deg);
+      opacity:.72;
     }
-    #proyectos .project .photo-tape-left{left:9%;transform:rotate(-7deg)}
-    #proyectos .project .photo-tape-right{right:9%;transform:rotate(6deg)}
-    #proyectos .project .media-hint{z-index:6}
+    .button:nth-child(2n):before,.filter:nth-child(2n):before,
+    .nav .contact-link:nth-child(2n):before{left:19%;right:8%;transform:rotate(3.4deg);clip-path:polygon(0 24%,91% 0,100% 65%,86% 100%,4% 82%)}
+    .button:nth-child(3n):after,.filter:nth-child(3n):after,
+    .nav .contact-link:nth-child(3n):after{left:8%;right:28%;transform:rotate(-3deg);clip-path:polygon(5% 0,100% 18%,94% 100%,0 76%)}
+    .button:hover:before,.text-link:hover:before,.nav .contact-link:hover:before,
+    .filter:hover:before,.footer-top-button:hover:before,.project-detail-close:hover:before,
+    .detail-back:hover:before,.scene-preview-label:hover:before{transform:rotate(1.8deg) translateY(-2px)}
+    .button,.text-link,.nav .contact-link,.filter,.footer-top-button,.project-detail-close,.detail-back{z-index:0}
+    .scene-preview-label{display:inline-block}
+    /* Los botones llevan pequeños trozos de cinta irregulares, como pegados a mano */
+    #proyectos .project .media{overflow:hidden;box-shadow:0 9px 22px rgba(27,39,129,.09)}
     @media(max-width:520px){
       .ticker:not(.coin-reel){transform:rotate(-1deg);width:106%;margin-left:-3%}
       .ticker.coin-reel{transform:rotate(1deg);width:106%;margin-left:-3%}
-      #proyectos .project .photo-tape{width:62px;height:19px;top:-8px}
     }
     @media(prefers-reduced-motion:reduce){
       .ticker:not(.coin-reel),.ticker.coin-reel{transform:none}
@@ -382,7 +397,7 @@
       const items=projects.filter(p=>filter==='Todos'||(filter==='Video'&&(p.type==='Video'||p.scenes))||(filter==='Otros'&&!['Video','Fotografía'].includes(p.type))||p.type===filter);
       count.textContent=`${items.length} ${items.length===1?'proyecto':'proyectos'}`;
       document.querySelector('.empty-note').hidden=items.length>0;
-      grid.innerHTML=items.map((p,i)=>`<article class="project"><button class="media" data-index="${projects.indexOf(p)}" aria-label="Abrir ${p.title}">${p.posterClips?'<span class="narrative-cover" data-poster-clips="'+encodeURIComponent(JSON.stringify(p.posterClips))+'"></span>':p.posterVideo?'<span class="placeholder" data-poster-video="'+p.posterVideo+'"></span>':p.src?(p.type==='Video'?`<video src="${p.preview||p.src}" poster="${p.poster||''}" muted playsinline ${p.preview?'autoplay':''} ${p.previewStart!=null? `data-preview-start="${p.previewStart}" data-preview-end="${p.previewEnd}"`:p.preview?'loop':''} preload="${p.preview?'auto':'metadata'}"></video>`:`<img src="${p.src}" alt="${p.title}" loading="lazy">`):'<span class="placeholder"></span>'}<span class="photo-tape photo-tape-left" aria-hidden="true"></span><span class="photo-tape photo-tape-right" aria-hidden="true"></span><span class="media-hint">Ver proyecto <b>↗</b></span></button><div class="project-info"><div><div class="project-title">${p.title}</div><div class="project-meta">${p.year||''}</div></div><div class="project-type">${p.label||p.type||'Proyecto'}</div></div></article>`).join('');
+      grid.innerHTML=items.map((p,i)=>`<article class="project"><button class="media" data-index="${projects.indexOf(p)}" aria-label="Abrir ${p.title}">${p.posterClips?'<span class="narrative-cover" data-poster-clips="'+encodeURIComponent(JSON.stringify(p.posterClips))+'"></span>':p.posterVideo?'<span class="placeholder" data-poster-video="'+p.posterVideo+'"></span>':p.src?(p.type==='Video'?`<video src="${p.preview||p.src}" poster="${p.poster||''}" muted playsinline ${p.preview?'autoplay':''} ${p.previewStart!=null? `data-preview-start="${p.previewStart}" data-preview-end="${p.previewEnd}"`:p.preview?'loop':''} preload="${p.preview?'auto':'metadata'}"></video>`:`<img src="${p.src}" alt="${p.title}" loading="lazy">`):'<span class="placeholder"></span>'}<span class="media-hint">Ver proyecto <b>↗</b></span></button><div class="project-info"><div><div class="project-title">${p.title}</div><div class="project-meta">${p.year||''}</div></div><div class="project-type">${p.label||p.type||'Proyecto'}</div></div></article>`).join('');
       grid.querySelectorAll('.media').forEach(btn=>btn.addEventListener('click',()=>openProject(projects[Number(btn.dataset.index)])));
       grid.querySelectorAll('[data-poster-clips]').forEach(placeholder=>{const cover=document.createElement('span');cover.className='narrative-cover';cover.setAttribute('aria-label','Previews de las prácticas de Narrativas');placeholder.replaceWith(cover);startCrossfadeSequence(cover,JSON.parse(decodeURIComponent(placeholder.dataset.posterClips)));});
       grid.querySelectorAll('[data-poster-video]').forEach(placeholder=>{const video=document.createElement('video');video.src=placeholder.dataset.posterVideo;video.muted=true;video.playsInline=true;video.preload='auto';video.addEventListener('loadedmetadata',()=>{video.currentTime=Math.min(1.2,video.duration/3)},{once:true});video.addEventListener('seeked',()=>{try{const canvas=document.createElement('canvas');canvas.width=640;canvas.height=360;canvas.getContext('2d').drawImage(video,0,0,640,360);const img=document.createElement('img');img.src=canvas.toDataURL('image/jpeg',.88);img.alt='Fotograma de Donde hubo fuego';placeholder.replaceWith(img)}catch(e){}video.remove()},{once:true});video.addEventListener('error',()=>video.remove(),{once:true})});
