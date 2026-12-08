@@ -237,6 +237,57 @@
       #seis-pelas .sixpelas-links .contact-row{min-height:64px}
     }
 
+
+    /* Carretes ligeramente inclinados: rompen la rigidez sin perder la lectura */
+    .ticker:not(.coin-reel){
+      position:relative;z-index:2;
+      width:104%;max-width:none;margin-left:-2%;
+      transform:rotate(-1.25deg);
+      transform-origin:center;
+      box-shadow:0 10px 24px rgba(27,39,129,.08);
+    }
+    .ticker.coin-reel{
+      position:relative;z-index:2;
+      width:104%;max-width:none;margin-left:-2%;
+      transform:rotate(1.15deg);
+      transform-origin:center;
+      box-shadow:0 10px 24px rgba(27,39,129,.12);
+    }
+    /* Las tarjetas de proyecto se presentan como fotografías fijadas con cinta */
+    #proyectos .project .media{
+      overflow:visible;
+      isolation:isolate;
+      box-shadow:0 9px 22px rgba(27,39,129,.09);
+    }
+    #proyectos .project .media:before{
+      content:"";position:absolute;inset:0;z-index:4;
+      pointer-events:none;
+      background:
+        linear-gradient(135deg,transparent 36%,rgba(250,240,230,.88) 37% 63%,transparent 64%) top left/68px 42px no-repeat,
+        linear-gradient(45deg,transparent 36%,rgba(250,240,230,.88) 37% 63%,transparent 64%) top right/68px 42px no-repeat,
+        linear-gradient(45deg,transparent 36%,rgba(250,240,230,.88) 37% 63%,transparent 64%) bottom left/68px 42px no-repeat,
+        linear-gradient(135deg,transparent 36%,rgba(250,240,230,.88) 37% 63%,transparent 64%) bottom right/68px 42px no-repeat;
+      opacity:.92;
+      transition:opacity .25s ease;
+    }
+    #proyectos .project .media:after{
+      content:"";position:absolute;inset:0;z-index:3;
+      pointer-events:none;border:1px solid rgba(250,240,230,.28);
+      background:none;
+    }
+    #proyectos .project .media:hover:before{opacity:1}
+    #proyectos .project .media-hint{z-index:5}
+    @media(max-width:520px){
+      .ticker:not(.coin-reel){transform:rotate(-1deg);width:106%;margin-left:-3%}
+      .ticker.coin-reel{transform:rotate(1deg);width:106%;margin-left:-3%}
+      #proyectos .project .media:before{
+        background-size:54px 34px,54px 34px,54px 34px,54px 34px;
+      }
+    }
+    @media(prefers-reduced-motion:reduce){
+      .ticker:not(.coin-reel),.ticker.coin-reel{transform:none}
+    }
+
 </style>
 </head>
 <body>
