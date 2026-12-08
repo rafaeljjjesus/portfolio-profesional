@@ -648,7 +648,8 @@
       const entering=grid.querySelector('.project');
       if(entering&&direction){entering.classList.add('project-enter');entering.style.setProperty('--slide-enter',direction>0?'30px':'-30px');requestAnimationFrame(()=>entering.classList.add('is-entering'));window.setTimeout(()=>{entering.classList.remove('project-enter','is-entering');entering.style.removeProperty('--slide-enter')},760)}
       grid.querySelectorAll('.media').forEach(btn=>btn.addEventListener('click',()=>openProject(projects[Number(btn.dataset.index)])));
-      grid.querySelectorAll('[data-poster-clips]').forEach(placeholder=>{const cover=document.createElement('span');cover.className='narrative-cover';cover.setAttribute('aria-label','Previews de las prácticas de Narrativas');placeholder.replaceWith(cover);startCrossfadeSequence(cover,JSON.parse(decodeURIComponent(placeholder.dataset.posterClips)));});
+      const posterObserver=('IntersectionObserver'in window)?new IntersectionObserver((entries,observer)=>{entries.forEach(entry=>{if(!entry.isIntersecting)return;const cover=entry.target;startCrossfadeSequence(cover,JSON.parse(decodeURIComponent(cover.dataset.posterClips)));observer.unobserve(cover)})},{rootMargin:'180px 0px'}):null;
+      grid.querySelectorAll('[data-poster-clips]').forEach(placeholder=>{const cover=document.createElement('span');cover.className='narrative-cover';cover.setAttribute('aria-label','Previews de las prácticas de Narrativas');cover.dataset.posterClips=placeholder.dataset.posterClips;placeholder.replaceWith(cover);if(posterObserver)posterObserver.observe(cover);else startCrossfadeSequence(cover,JSON.parse(decodeURIComponent(cover.dataset.posterClips)));});
       grid.querySelectorAll('[data-poster-video]').forEach(placeholder=>{const video=document.createElement('video');video.src=placeholder.dataset.posterVideo;video.muted=true;video.playsInline=true;video.preload='auto';video.addEventListener('loadedmetadata',()=>{video.currentTime=Math.min(1.2,video.duration/3)},{once:true});video.addEventListener('seeked',()=>{try{const canvas=document.createElement('canvas');canvas.width=640;canvas.height=360;canvas.getContext('2d').drawImage(video,0,0,640,360);const img=document.createElement('img');img.src=canvas.toDataURL('image/jpeg',.88);img.alt='Fotograma de Donde hubo fuego';placeholder.replaceWith(img)}catch(e){}video.remove()},{once:true});video.addEventListener('error',()=>video.remove(),{once:true})});
       grid.querySelectorAll('video[data-preview-start]').forEach(video=>{
         const start=Number(video.dataset.previewStart), end=Number(video.dataset.previewEnd);
@@ -744,10 +745,11 @@
       detail.classList.add('is-open');
       detail.querySelector('.project-detail-close').addEventListener('click',()=>closeProjectDetail(true));
       if(p.scenes){
+        const scenePreviewObserver=('IntersectionObserver'in window)?new IntersectionObserver((entries)=>{entries.forEach(entry=>{const video=entry.target;if(entry.isIntersecting){if(!video.src){video.src=video.dataset.src;video.load()}video.play().catch(()=>{})}else video.pause()})},{rootMargin:'180px 0px'}):null;
         detail.querySelectorAll('.scene-preview').forEach(button=>{
           const scene=p.scenes[Number(button.dataset.sceneIndex)],media=button.querySelector('.scene-preview-media');
-          if(scene.previewSegments)startCrossfadeSequence(media,scene.previewSegments.map(segment=>({src:scene.src,start:segment.start,end:segment.end})));
-          else if(scene.preview){const video=document.createElement('video');video.src=scene.preview;video.muted=true;video.autoplay=true;video.loop=true;video.playsInline=true;video.preload='metadata';media.appendChild(video)}
+          if(scene.previewSegments){const cover=document.createElement('span');cover.className='scene-preview-still';cover.textContent=scene.title;media.appendChild(cover)}
+          else if(scene.preview){const video=document.createElement('video');video.dataset.src=scene.preview;video.muted=true;video.autoplay=true;video.loop=true;video.playsInline=true;video.preload='none';media.appendChild(video);if(scenePreviewObserver)scenePreviewObserver.observe(video);else{video.src=video.dataset.src;video.play().catch(()=>{})}}
           else{media.textContent=scene.title;media.classList.add('scene-preview-still')}
           button.addEventListener('click',()=>showShort(scene,p));
         });
