@@ -69,12 +69,12 @@
     @media(prefers-reduced-motion:reduce){.project-detail,.photo-gallery img,.photo-viewer,.photo-viewer>img,.detail-player{transition:none!important;animation:none!important}}
 
   
-    /* Scrollbar única: fina, redondeada y visible en fondos claros y oscuros */
-    *{scrollbar-width:thin;scrollbar-color:rgba(89,100,155,.72) rgba(89,100,155,.16)}
-    *::-webkit-scrollbar{width:9px;height:9px}
-    *::-webkit-scrollbar-track{background:rgba(89,100,155,.16);border-radius:99px}
-    *::-webkit-scrollbar-thumb{background:rgba(89,100,155,.72);border:2px solid transparent;background-clip:padding-box;border-radius:99px}
-    *::-webkit-scrollbar-thumb:hover{background:rgba(27,39,129,.88);background-clip:padding-box}
+    /* Scrollbar discreta: acompaña al contenido sin competir con él */
+    *{scrollbar-width:thin;scrollbar-color:rgba(89,100,155,.38) transparent}
+    *::-webkit-scrollbar{width:6px;height:6px}
+    *::-webkit-scrollbar-track{background:transparent}
+    *::-webkit-scrollbar-thumb{background:rgba(89,100,155,.38);border:1px solid transparent;background-clip:padding-box;border-radius:99px}
+    *::-webkit-scrollbar-thumb:hover{background:rgba(89,100,155,.58);background-clip:padding-box}
 
   
     /* Aparición editorial de los títulos al entrar en pantalla */
@@ -436,7 +436,8 @@
 
     /* Proyectos en formato escaparate: una pieza protagonista y navegación lateral */
     #proyectos .project-carousel{position:relative;width:100%;margin:0 auto}
-    #proyectos .project-carousel .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;width:calc(100% - 116px);max-width:1180px;margin:0 auto}
+    #proyectos .project-carousel .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;width:calc(100% - 116px);max-width:920px;margin:0 auto}
+    #proyectos.work{padding:66px 0 72px}
     #proyectos .project-carousel .project{grid-column:1!important;margin:0!important;min-width:0}
     #proyectos .project-carousel .project-leave{opacity:0;transform:translateX(var(--slide-exit)) scale(.992);filter:blur(2px);transition:opacity .34s ease,transform .36s cubic-bezier(.22,.61,.36,1),filter .34s ease;pointer-events:none}
     #proyectos .project-carousel .project-enter{opacity:0;transform:translateX(var(--slide-enter));filter:blur(2px)}
@@ -792,7 +793,7 @@ if(sixPelasVideo){
   else if(!reducedMotion){sixPelasVideo.src=sixPelasVideo.dataset.src;sixPelasVideo.play().catch(()=>{})}
   document.addEventListener('visibilitychange',()=>{if(document.hidden)sixPelasVideo.pause();else if(videoObserver&&sixPelasVideo.getBoundingClientRect().top<window.innerHeight&&sixPelasVideo.getBoundingClientRect().bottom>0)sixPelasVideo.play().catch(()=>{})});
 }
-const sixPelasSection=document.querySelector('.sixpelas');if(sixPelasSection&&'IntersectionObserver'in window){const coinObserver=new IntersectionObserver(entries=>entries.forEach(entry=>entry.target.classList.toggle('coin-in',entry.isIntersecting)),{threshold:.18});coinObserver.observe(sixPelasSection)}else if(sixPelasSection){sixPelasSection.classList.add('coin-in')}render();
+const sixPelasSection=document.querySelector('.sixpelas');const sixPelasCoin=sixPelasSection?.querySelector('.sixpelas-mark');if(sixPelasSection&&sixPelasCoin&&'IntersectionObserver'in window){const coinObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){sixPelasSection.classList.add('coin-in');coinObserver.disconnect()}},{threshold:.28,rootMargin:'0px 0px -8% 0px'});coinObserver.observe(sixPelasCoin)}else if(sixPelasSection){sixPelasSection.classList.add('coin-in')}render();
   
 document.querySelectorAll('a.youtube-link').forEach(link=>{
   link.addEventListener('click',event=>{
