@@ -69,12 +69,12 @@
     @media(prefers-reduced-motion:reduce){.project-detail,.photo-gallery img,.photo-viewer,.photo-viewer>img,.detail-player{transition:none!important;animation:none!important}}
 
   
-    /* Scrollbar casi transparente, visible solo de forma muy sutil */
-    *{scrollbar-width:thin;scrollbar-color:rgba(89,100,155,.14) transparent}
+    /* Scrollbar transparente: no compite con el contenido */
+    *{scrollbar-width:thin;scrollbar-color:transparent transparent}
     *::-webkit-scrollbar{width:6px;height:6px}
     *::-webkit-scrollbar-track{background:transparent}
-    *::-webkit-scrollbar-thumb{background:rgba(89,100,155,.14);border:1px solid transparent;background-clip:padding-box;border-radius:99px}
-    *::-webkit-scrollbar-thumb:hover{background:rgba(89,100,155,.28);background-clip:padding-box}
+    *::-webkit-scrollbar-thumb{background:transparent;border:1px solid transparent;background-clip:padding-box;border-radius:99px}
+    *::-webkit-scrollbar-thumb:hover{background:rgba(89,100,155,.08);background-clip:padding-box}
 
   
     /* Aparición editorial de los títulos al entrar en pantalla */
