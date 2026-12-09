@@ -794,7 +794,7 @@ if(sixPelasVideo){
   else if(!reducedMotion){sixPelasVideo.src=sixPelasVideo.dataset.src;sixPelasVideo.play().catch(()=>{})}
   document.addEventListener('visibilitychange',()=>{if(document.hidden)sixPelasVideo.pause();else if(videoObserver&&sixPelasVideo.getBoundingClientRect().top<window.innerHeight&&sixPelasVideo.getBoundingClientRect().bottom>0)sixPelasVideo.play().catch(()=>{})});
 }
-const sixPelasSection=document.querySelector('.sixpelas');const sixPelasCoin=sixPelasSection?.querySelector('.sixpelas-mark');if(sixPelasSection&&sixPelasCoin&&'IntersectionObserver'in window){const coinObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){sixPelasSection.classList.add('coin-in');coinObserver.disconnect()}},{threshold:.28,rootMargin:'0px 0px -8% 0px'});coinObserver.observe(sixPelasCoin)}else if(sixPelasSection){sixPelasSection.classList.add('coin-in')}render();
+const sixPelasSection=document.querySelector('.sixpelas');const sixPelasCoin=sixPelasSection?.querySelector('.sixpelas-mark');if(sixPelasSection&&sixPelasCoin&&'IntersectionObserver'in window){const coinObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting&&entry.intersectionRatio>=.65)){sixPelasSection.classList.add('coin-in');coinObserver.disconnect()}},{threshold:.65,rootMargin:'0px 0px -14% 0px'});coinObserver.observe(sixPelasCoin)}else if(sixPelasSection){sixPelasSection.classList.add('coin-in')}render();
   
 document.querySelectorAll('a.youtube-link').forEach(link=>{
   link.addEventListener('click',event=>{
