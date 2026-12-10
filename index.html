@@ -624,6 +624,15 @@
       #proyectos .project-tools{gap:8px}
     }
 
+
+    /* Dos reproductores cuadrados para el videoclip En los 90 */
+    .videoclip-players{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+    .videoclip-player h3{font-size:20px;font-weight:500;margin:0 0 7px}
+    .videoclip-player .project-meta{margin:0 0 12px}
+    .videoclip-player-media{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;background:#10152F;border:1px solid rgba(27,39,129,.22)}
+    .videoclip-player-media video,.videoclip-player-media iframe{display:block;width:100%;height:100%;border:0}
+    .videoclip-player-media video{object-fit:contain}
+    @media(max-width:700px){.videoclip-players{grid-template-columns:1fr;gap:26px}}
 </style>
 </head>
 <body>
@@ -672,7 +681,7 @@
         { title: 'Si no lo veo, no lo creo', roles: 'Interpretación · edición', src: 'media/si-no-lo-veo-no-lo-creo.mp4', preview: 'media/previews/si-no-lo-veo-no-lo-creo-hq.mp4' },
         { title: 'Cenizas', roles: 'Guion técnico · operación de cámara', src: 'media/Cenizas.mp4', preview: 'media/previews/cenizas-hq.mp4' }
       ] },
-      { title: 'En los 90', type: 'Video', label: 'Proyecto independiente', year: 'Videoclip musical', src: 'media/Videoclip Venturí.mp4', preview: 'media/Videoclip Venturí.mp4', previewStart: 117, previewEnd: 120, poster: 'https://img.youtube.com/vi/M7Vm8A_Iy9s/hqdefault.jpg', externalUrl: 'https://www.youtube.com/watch?v=M7Vm8A_Iy9s', description: 'Videoclip realizado para Venturí, grupo indie de Madrid. Me encargué de cámara e iluminación. Nació como un ejercicio académico de iluminación y terminó publicado en el canal de YouTube del grupo.' },
+      { title: 'En los 90', type: 'Video', label: 'Proyecto independiente', year: 'Videoclip musical', src: 'media/Videoclip Venturí.mp4', preview: 'media/Videoclip Venturí.mp4', previewStart: 117, previewEnd: 120, youtubeId: 'M7Vm8A_Iy9s', externalUrl: 'https://www.youtube.com/watch?v=M7Vm8A_Iy9s', description: 'Videoclip realizado para Venturí, grupo indie de Madrid. Me encargué de cámara e iluminación. Nació como un ejercicio académico de iluminación y terminó publicado en el canal de YouTube del grupo.' },
       { title: 'Sfera con Sfera', type: 'Fotografía', year: '2026 · Serie fotográfica', src: 'media/sfera-con-sfera/p8050002.jpg', gallery: ["media/sfera-con-sfera/p8050003.jpg","media/sfera-con-sfera/p8010404.jpg","media/sfera-con-sfera/dscn2623.jpg","media/sfera-con-sfera/p7310334.jpg","media/sfera-con-sfera/dscn2645.jpg","media/sfera-con-sfera/p8050002.jpg","media/sfera-con-sfera/p8010419.jpg","media/sfera-con-sfera/p8020528.jpg","media/sfera-con-sfera/p8020526.jpg","media/sfera-con-sfera/dscn2588.jpg","media/sfera-con-sfera/dscn2577.jpg","media/sfera-con-sfera/dscn2601.jpg"], description: 'Una reinterpretación fotográfica de Roma desde la mirada de quien acaba de llegar. El recorrido sigue la luz, del día a la noche, para recoger lo efímero de una visita que se quedó corta.' },
       { title: 'Suso Sánchez · 25 años de música', type: 'Fotografía', year: '2024 · Palacio de Congresos de Badajoz', src: 'media/suso-sanchez-25-aniversario/DSC01460.webp', gallery: ["media/suso-sanchez-25-aniversario/DSC01460.webp","media/suso-sanchez-25-aniversario/DSC00558.webp","media/suso-sanchez-25-aniversario/DSC00568.webp","media/suso-sanchez-25-aniversario/DSC00585.webp","media/suso-sanchez-25-aniversario/DSC00623.webp","media/suso-sanchez-25-aniversario/DSC00645.webp","media/suso-sanchez-25-aniversario/DSC00682.webp","media/suso-sanchez-25-aniversario/DSC00732.webp","media/suso-sanchez-25-aniversario/DSC00748.webp","media/suso-sanchez-25-aniversario/DSC00757.webp","media/suso-sanchez-25-aniversario/DSC00786.webp","media/suso-sanchez-25-aniversario/DSC00986.webp","media/suso-sanchez-25-aniversario/DSC00988.webp","media/suso-sanchez-25-aniversario/DSC01122.webp","media/suso-sanchez-25-aniversario/DSC01138.webp","media/suso-sanchez-25-aniversario/DSC01162.webp","media/suso-sanchez-25-aniversario/DSC01256.webp","media/suso-sanchez-25-aniversario/DSC01277.webp","media/suso-sanchez-25-aniversario/DSC01350.webp","media/suso-sanchez-25-aniversario/DSC01412.webp","media/suso-sanchez-25-aniversario/DSC01486.webp"], description: 'El 28 de diciembre de 2024, el Palacio de Congresos de Badajoz acogió la celebración del 25 aniversario de la carrera musical de Suso Sánchez. Esta serie reúne algunos de los momentos más memorables de aquella noche.' },
     ];
@@ -847,7 +856,7 @@
       }else if(p.src){
         content='<div class="project-detail-head"><div class="project-detail-heading"><h2>'+p.title+'</h2><p>'+p.description+'</p><p class="project-meta">'+(p.year||'')+'</p></div></div>';
         if(p.title==='En los 90'){
-          content+='<div class="project-actions"><a class="text-link" href="'+p.src+'" target="_blank" rel="noopener noreferrer">Ver el proyecto ↗</a><a class="text-link" href="'+p.externalUrl+'" target="_blank" rel="noopener noreferrer">Ver en YouTube ↗</a></div>';
+          content+='<div class="narrative-scenes videoclip-players"><div class="scene-item videoclip-player"><h3>Videoclip en la web</h3><p class="project-meta">Reproducción del archivo original</p><div class="videoclip-player-media"><video src="'+p.src+'" controls playsinline preload="metadata"></video></div></div><div class="scene-item videoclip-player"><h3>Videoclip en YouTube</h3><p class="project-meta">Reproducción desde el canal de Venturí</p><div class="videoclip-player-media"><iframe src="https://www.youtube-nocookie.com/embed/'+p.youtubeId+'?rel=0" title="En los 90 · Venturí en YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div></div>';
         }else{
           content+=(p.type==='Video'?'<video src="'+p.src+'" controls autoplay playsinline style="width:100%;max-height:76vh;display:block"></video>':'<img src="'+p.src+'" alt="'+p.title+'" style="max-width:100%;display:block">');
           if(p.externalUrl)content+='<p style="margin-top:20px"><a class="text-link" href="'+p.externalUrl+'" target="_blank" rel="noopener noreferrer">Ver videoclip en YouTube ↗</a></p>';
