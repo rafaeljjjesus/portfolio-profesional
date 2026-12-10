@@ -573,38 +573,48 @@
     @media(prefers-reduced-motion:reduce){#proyectos .project-carousel .project-leave,#proyectos .project-carousel .project-enter.is-entering{transition:none!important;filter:none!important;transform:none!important;opacity:1!important}}
 
 
-    /* Proyector junto al título: conserva su entrada animada */
-    #proyectos .section-head{display:block!important}
+    /* Proyector centrado bajo el título; contador junto a los filtros */
+    #proyectos .section-head{display:block!important;margin-bottom:34px}
     #proyectos .work-heading{
-      display:grid!important;
-      grid-template-columns:max-content minmax(0,210px);
-      grid-template-rows:auto auto;
-      justify-content:start;
-      align-items:center;
-      column-gap:18px;
-      row-gap:0;
+      display:flex!important;
+      flex-direction:column;
+      align-items:flex-start;
+      width:max-content;
       max-width:100%;
+      gap:0;
     }
-    #proyectos .work-heading>.eyebrow{grid-column:1;grid-row:1;align-self:end}
-    #proyectos .work-heading>h2{grid-column:1;grid-row:2;align-self:start;max-width:100%}
+    #proyectos .work-heading>.eyebrow{align-self:flex-start}
+    #proyectos .work-heading>h2{max-width:100%;margin-bottom:0}
     #proyectos .work-heading>.projector-side{
       position:static!important;inset:auto!important;float:none!important;
-      grid-column:2;grid-row:1 / span 2;align-self:center;justify-self:start;
-      display:flex;flex-direction:column;align-items:center;justify-content:center;
-      gap:0;margin:0;min-width:0;width:100%;
+      display:flex;align-items:center;justify-content:center;
+      align-self:center;width:100%;min-width:0;
+      margin:14px 0 0;padding:0;gap:0;
     }
-    #proyectos .projector-art{display:block;width:100%;max-width:210px;height:auto}
-    #proyectos .projector-side .count{align-self:center;text-align:center}
+    #proyectos .projector-art{display:block;width:clamp(180px,22vw,245px);max-width:100%;height:auto}
+    #proyectos .project-tools{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:18px;margin:0 0 38px;min-width:0;
+    }
+    #proyectos .project-tools .filters{
+      display:flex;align-items:center;gap:10px;
+      min-width:0;margin:0;padding:0;overflow-x:auto;
+    }
+    #proyectos .project-tools .count{
+      flex:none;margin:0;text-align:right;white-space:nowrap;
+      color:rgba(250,240,230,.72);font-size:11px;
+    }
     @media(max-width:700px){
-      #proyectos .work-heading{grid-template-columns:minmax(0,1fr) clamp(92px,25vw,145px);column-gap:10px}
-      #proyectos .work-heading>h2{max-width:100%}
-      #proyectos .projector-art{max-width:145px}
+      #proyectos .section-head{margin-bottom:28px}
+      #proyectos .projector-art{width:clamp(145px,42vw,190px)}
+      #proyectos .project-tools{flex-direction:column-reverse;align-items:stretch;gap:12px;margin-bottom:30px}
+      #proyectos .project-tools .count{align-self:flex-end;font-size:10px}
+      #proyectos .project-tools .filters{width:100%;padding-bottom:5px}
     }
     @media(max-width:520px){
-      #proyectos .work-heading{grid-template-columns:minmax(0,1fr) 88px;column-gap:8px}
-      #proyectos .work-heading>h2{font-size:clamp(36px,10.2vw,48px);max-width:100%}
-      #proyectos .projector-art{width:88px;max-width:88px}
-      #proyectos .count{font-size:9px;margin-top:0}
+      #proyectos .projector-art{width:150px}
+      #proyectos .work-heading>h2{font-size:clamp(42px,11vw,58px)}
+      #proyectos .project-tools{gap:8px}
     }
 
 </style>
@@ -621,8 +631,8 @@
     </section>
     <div class="ticker" aria-label="Fotograma en movimiento"><div class="ticker-inner"><span class="ticker-frame"><span>FOTOGRAFÍA</span></span><span class="ticker-frame"><span>VÍDEO</span></span><span class="ticker-frame"><span>CÁMARA</span></span><span class="ticker-frame"><span>EDICIÓN</span></span><span class="ticker-frame"><span>POSTPRODUCCIÓN</span></span><span class="ticker-frame"><span>CONTAR HISTORIAS</span></span><span class="ticker-frame" aria-hidden="true"><span>FOTOGRAFÍA</span></span><span class="ticker-frame" aria-hidden="true"><span>VÍDEO</span></span><span class="ticker-frame" aria-hidden="true"><span>CÁMARA</span></span><span class="ticker-frame" aria-hidden="true"><span>EDICIÓN</span></span><span class="ticker-frame" aria-hidden="true"><span>POSTPRODUCCIÓN</span></span><span class="ticker-frame" aria-hidden="true"><span>CONTAR HISTORIAS</span></span></div></div>
     <section class="work wrap" id="proyectos">
-      <div class="section-head"><div class="work-heading"><div class="eyebrow">Lo que he podido salvar</div><h2>Proyectando <em>mi trabajo</em></h2><div class="projector-side"><div class="projector-art" aria-hidden="true"><svg viewBox="0 0 280 150" role="presentation"><defs><linearGradient id="projector-light" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F4C86A" stop-opacity=".95"/><stop offset="1" stop-color="#F4C86A" stop-opacity="0"/></linearGradient><radialGradient id="projector-glow"><stop offset="0" stop-color="#FFFBE8"/><stop offset=".42" stop-color="#F4C86A" stop-opacity=".95"/><stop offset="1" stop-color="#F4C86A" stop-opacity="0"/></radialGradient><filter id="projector-shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#10152F" flood-opacity=".35"/></filter></defs><path class="projector-beam" d="M190 78 L278 22 L278 130 L190 84Z" fill="url(#projector-light)"/><circle class="projector-glow" cx="190" cy="81" r="9" fill="url(#projector-glow)"/><g filter="url(#projector-shadow)"><g class="projector-reel projector-reel-left" fill="#F4C86A" stroke="#1B2781" stroke-width="5"><circle cx="92" cy="42" r="27"/><path d="M92 15v54M65 42h54M73 23l38 38M111 23 73 61" fill="none"/></g><g class="projector-reel projector-reel-right" fill="#F4C86A" stroke="#1B2781" stroke-width="5"><circle cx="151" cy="42" r="27"/><path d="M151 15v54M124 42h54M132 23l38 38M170 23l-38 38" fill="none"/></g><g fill="#F4C86A" stroke="#1B2781" stroke-width="5" stroke-linejoin="round"><circle cx="92" cy="42" r="5"/><circle cx="151" cy="42" r="5"/><path d="M77 66h88a12 12 0 0 1 12 12v23a12 12 0 0 1-12 12H77a12 12 0 0 1-12-12V78a12 12 0 0 1 12-12Z"/><path d="M171 75h19v12h-19z"/><path d="M101 113h35l8 16H93z"/></g><g fill="#1B2781"><circle cx="82" cy="86" r="5"/><circle cx="98" cy="86" r="5"/><circle cx="114" cy="86" r="5"/><circle cx="130" cy="86" r="5"/><circle cx="146" cy="86" r="5"/></g><path d="M104 130h30" stroke="#1B2781" stroke-width="5" stroke-linecap="round"/></g></svg></div><div class="count mono" id="project-count">— proyectos</div></div></div></div>
-      <div class="filters" aria-label="Filtrar proyectos"><button class="filter active" data-filter="Todos">Todos</button><button class="filter" data-filter="Video">Video</button><button class="filter" data-filter="Fotografía">Fotografía</button><button class="filter" data-filter="Otros">Otros</button></div>
+      <div class="section-head"><div class="work-heading"><div class="eyebrow">Lo que he podido salvar</div><h2>Proyectando <em>mi trabajo</em></h2><div class="projector-side"><div class="projector-art" aria-hidden="true"><svg viewBox="0 0 280 150" role="presentation"><defs><linearGradient id="projector-light" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F4C86A" stop-opacity=".95"/><stop offset="1" stop-color="#F4C86A" stop-opacity="0"/></linearGradient><radialGradient id="projector-glow"><stop offset="0" stop-color="#FFFBE8"/><stop offset=".42" stop-color="#F4C86A" stop-opacity=".95"/><stop offset="1" stop-color="#F4C86A" stop-opacity="0"/></radialGradient><filter id="projector-shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#10152F" flood-opacity=".35"/></filter></defs><path class="projector-beam" d="M190 78 L278 22 L278 130 L190 84Z" fill="url(#projector-light)"/><circle class="projector-glow" cx="190" cy="81" r="9" fill="url(#projector-glow)"/><g filter="url(#projector-shadow)"><g class="projector-reel projector-reel-left" fill="#F4C86A" stroke="#1B2781" stroke-width="5"><circle cx="92" cy="42" r="27"/><path d="M92 15v54M65 42h54M73 23l38 38M111 23 73 61" fill="none"/></g><g class="projector-reel projector-reel-right" fill="#F4C86A" stroke="#1B2781" stroke-width="5"><circle cx="151" cy="42" r="27"/><path d="M151 15v54M124 42h54M132 23l38 38M170 23l-38 38" fill="none"/></g><g fill="#F4C86A" stroke="#1B2781" stroke-width="5" stroke-linejoin="round"><circle cx="92" cy="42" r="5"/><circle cx="151" cy="42" r="5"/><path d="M77 66h88a12 12 0 0 1 12 12v23a12 12 0 0 1-12 12H77a12 12 0 0 1-12-12V78a12 12 0 0 1 12-12Z"/><path d="M171 75h19v12h-19z"/><path d="M101 113h35l8 16H93z"/></g><g fill="#1B2781"><circle cx="82" cy="86" r="5"/><circle cx="98" cy="86" r="5"/><circle cx="114" cy="86" r="5"/><circle cx="130" cy="86" r="5"/><circle cx="146" cy="86" r="5"/></g><path d="M104 130h30" stroke="#1B2781" stroke-width="5" stroke-linecap="round"/></g></svg></div></div></div></div>
+      <div class="project-tools"><div class="filters" aria-label="Filtrar proyectos"><button class="filter active" data-filter="Todos">Todos</button><button class="filter" data-filter="Video">Video</button><button class="filter" data-filter="Fotografía">Fotografía</button><button class="filter" data-filter="Otros">Otros</button></div><div class="count mono" id="project-count">— proyectos</div></div>
       <div class="project-carousel" id="project-carousel"><button class="project-arrow project-arrow-prev" type="button" aria-label="Proyecto anterior"><svg class="ui-icon ui-icon-left" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button><div class="grid" id="project-grid" aria-live="polite"></div><button class="project-arrow project-arrow-next" type="button" aria-label="Proyecto siguiente"><svg class="ui-icon ui-icon-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button></div>
       <div class="project-detail" id="project-detail" aria-live="polite"><div class="project-detail-shell"><div class="project-detail-inner" id="project-detail-inner"></div></div></div>
       <p class="empty-note" hidden>No hay proyectos en esta categoría todavía.</p>
