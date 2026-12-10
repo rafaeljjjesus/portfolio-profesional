@@ -1,0 +1,82 @@
+name: Optimize portfolio media
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/optimize-portfolio-media.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+      - name: Install image tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade Pillow
+      - name: Create optimized WebP photographs
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+
+          root = Path("media/suso-sanchez-25-aniversario")
+          for source in sorted(root.glob("*.jpg")):
+              target = source.with_suffix(".webp")
+              with Image.open(source) as image:
+                  image = image.convert("RGB")
+                  image.thumbnail((2000, 2000), Image.Resampling.LANCZOS)
+                  image.save(target, "WEBP", quality=82, method=6)
+              print(f"{source.name}: {source.stat().st_size} -> {target.stat().st_size} bytes")
+
+          source = Path("media/DSC04007.JPEG")
+          target = Path("media/DSC04007.webp")
+          with Image.open(source) as image:
+              image = image.convert("RGB")
+              image.thumbnail((2000, 2000), Image.Resampling.LANCZOS)
+              image.save(target, "WEBP", quality=84, method=6)
+          print(f"{source.name}: {source.stat().st_size} -> {target.stat().st_size} bytes")
+          PY
+      - name: Rebuild looping video previews at balanced quality
+        run: |
+          set -euo pipefail
+          hq_commit="56b1a3d9eac8c938d0f010853a9c4ab47c84ca55"
+
+          for name in donde-hubo-fuego mala-leche si-no-lo-veo-no-lo-creo; do
+            source="/tmp/$name-source.mp4"
+            git show "$hq_commit:media/previews/$name-hq.mp4" > "$source"
+            ffmpeg -y -i "$source" -vf "scale='min(960,iw)':-2" -an \
+              -c:v libx264 -preset medium -crf 22 -pix_fmt yuv420p \
+              -movflags +faststart "media/previews/$name-hq.mp4"
+            echo "$name preview: $(du -h "media/previews/$name-hq.mp4" | cut -f1)"
+          done
+
+          ffmpeg -y -i "media/Cenizas.mp4" -t 8 \
+            -vf "scale='min(960,iw)':-2" -an \
+            -c:v libx264 -preset medium -crf 22 -pix_fmt yuv420p \
+            -movflags +faststart "media/previews/cenizas-hq.mp4"
+          echo "Cenizas preview: $(du -h media/previews/cenizas-hq.mp4 | cut -f1)"
+      - name: Optimize Seis Pelas background video
+        run: |
+          ffmpeg -y -i "media/seis-pelas/Intro Seis Pelas.mp4" \
+            -vf "scale='min(1280,iw)':-2" -an \
+            -c:v libx264 -preset slow -crf 22 -profile:v high -level 4.1 \
+            -pix_fmt yuv420p -maxrate 4M -bufsize 8M \
+            -movflags +faststart "media/seis-pelas/Intro-Seis-Pelas-web.mp4"
+          echo "Seis Pelas background: $(du -h media/seis-pelas/Intro-Seis-Pelas-web.mp4 | cut -f1)"
+      - name: Commit optimized media
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add media/suso-sanchez-25-aniversario/*.webp media/DSC04007.webp media/previews/*.mp4 media/seis-pelas/Intro-Seis-Pelas-web.mp4
+          git commit -m "Optimize portfolio photos and video previews" || exit 0
+          git pull --rebase origin main
+          git push
