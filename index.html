@@ -502,6 +502,62 @@
     #proyectos .project-arrow:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
     #proyectos .project-arrow:disabled{opacity:.28!important;cursor:default}
     #proyectos .project-arrow:disabled:hover{transform:translateY(-50%)}
+
+    /* Sistema unificado para navegación y cierre: mismo marco, tamaño y trazo */
+    .lightbox>.close,
+    .photo-viewer .photo-viewer-close,
+    .photo-viewer .photo-nav,
+    .project-detail-close{
+      box-sizing:border-box!important;
+      display:grid!important;place-items:center!important;
+      width:44px!important;height:44px!important;
+      min-width:44px!important;min-height:44px!important;
+      max-width:44px!important;max-height:44px!important;
+      padding:0!important;margin:0;
+      border:1px solid rgba(250,240,230,.58)!important;
+      border-radius:4px!important;
+      background:rgba(16,21,47,.24)!important;
+      color:#FAF0E6!important;
+      box-shadow:0 3px 12px rgba(16,21,47,.16)!important;
+      font:inherit!important;line-height:1!important;
+      text-align:center;cursor:pointer;
+      transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease,opacity .22s ease;
+    }
+    .lightbox>.close{top:24px;right:28px}
+    .photo-viewer .photo-viewer-close{top:24px;right:28px;z-index:2}
+    .photo-viewer .photo-nav{top:50%;transform:translateY(-50%)}
+    .photo-viewer .photo-nav.prev{left:clamp(12px,3vw,48px)}
+    .photo-viewer .photo-nav.next{right:clamp(12px,3vw,48px)}
+    .photo-viewer .photo-nav:hover{transform:translateY(-50%)}
+    .lightbox>.close:hover,
+    .photo-viewer .photo-viewer-close:hover,
+    .photo-viewer .photo-nav:hover,
+    .project-detail-close:hover{
+      background:var(--paper)!important;color:var(--ink)!important;
+      border-color:var(--paper)!important;transform:translateY(-2px);
+    }
+    .photo-viewer .photo-nav:hover{transform:translateY(-50%)}
+    .project-detail-close:before,.project-detail-close:after{display:none!important}
+    .detail-back,.short-back{
+      display:inline-flex;align-items:center;justify-content:center;gap:9px;
+      min-height:44px;padding:9px 14px;
+      border:1px solid var(--line);border-radius:4px;
+      background:transparent;color:var(--paper);
+      font:500 12px var(--sans);line-height:1.2;
+      transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease;
+    }
+    .detail-back:hover,.short-back:hover{
+      background:var(--paper);border-color:var(--paper);color:var(--ink);
+      transform:translateY(-2px);
+    }
+    .lightbox>.close:focus-visible,
+    .photo-viewer .photo-viewer-close:focus-visible,
+    .photo-viewer .photo-nav:focus-visible,
+    .project-detail-close:focus-visible,
+    .detail-back:focus-visible,.short-back:focus-visible{
+      outline:2px solid var(--paper);outline-offset:4px;
+    }
+
     #proyectos .count{font-variant-numeric:tabular-nums}
     @keyframes project-arrive{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
     @media(max-width:800px){
@@ -532,7 +588,7 @@
     <section class="work wrap" id="proyectos">
       <div class="section-head"><div class="work-heading"><div class="eyebrow">Lo que he podido salvar</div><h2>Proyectando <em>mi trabajo</em></h2></div><div class="projector-side"><div class="projector-art" aria-hidden="true"><svg viewBox="0 0 280 150" role="presentation"><defs><linearGradient id="projector-light" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F4C86A" stop-opacity=".95"/><stop offset="1" stop-color="#F4C86A" stop-opacity="0"/></linearGradient><radialGradient id="projector-glow"><stop offset="0" stop-color="#FFFBE8"/><stop offset=".42" stop-color="#F4C86A" stop-opacity=".95"/><stop offset="1" stop-color="#F4C86A" stop-opacity="0"/></radialGradient><filter id="projector-shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#10152F" flood-opacity=".35"/></filter></defs><path class="projector-beam" d="M190 78 L278 22 L278 130 L190 84Z" fill="url(#projector-light)"/><circle class="projector-glow" cx="190" cy="81" r="9" fill="url(#projector-glow)"/><g filter="url(#projector-shadow)"><g class="projector-reel projector-reel-left" fill="#F4C86A" stroke="#1B2781" stroke-width="5"><circle cx="92" cy="42" r="27"/><path d="M92 15v54M65 42h54M73 23l38 38M111 23 73 61" fill="none"/></g><g class="projector-reel projector-reel-right" fill="#F4C86A" stroke="#1B2781" stroke-width="5"><circle cx="151" cy="42" r="27"/><path d="M151 15v54M124 42h54M132 23l38 38M170 23l-38 38" fill="none"/></g><g fill="#F4C86A" stroke="#1B2781" stroke-width="5" stroke-linejoin="round"><circle cx="92" cy="42" r="5"/><circle cx="151" cy="42" r="5"/><path d="M77 66h88a12 12 0 0 1 12 12v23a12 12 0 0 1-12 12H77a12 12 0 0 1-12-12V78a12 12 0 0 1 12-12Z"/><path d="M171 75h19v12h-19z"/><path d="M101 113h35l8 16H93z"/></g><g fill="#1B2781"><circle cx="82" cy="86" r="5"/><circle cx="98" cy="86" r="5"/><circle cx="114" cy="86" r="5"/><circle cx="130" cy="86" r="5"/><circle cx="146" cy="86" r="5"/></g><path d="M104 130h30" stroke="#1B2781" stroke-width="5" stroke-linecap="round"/></g></svg></div><div class="count mono" id="project-count">— proyectos</div></div></div>
       <div class="filters" aria-label="Filtrar proyectos"><button class="filter active" data-filter="Todos">Todos</button><button class="filter" data-filter="Video">Video</button><button class="filter" data-filter="Fotografía">Fotografía</button><button class="filter" data-filter="Otros">Otros</button></div>
-      <div class="project-carousel" id="project-carousel"><button class="project-arrow project-arrow-prev" type="button" aria-label="Proyecto anterior"><svg class="project-arrow-icon" viewBox="0 0 20 24" aria-hidden="true" focusable="false"><path d="M12.5 4.5 6.5 12l6 7.5"/></svg></button><div class="grid" id="project-grid" aria-live="polite"></div><button class="project-arrow project-arrow-next" type="button" aria-label="Proyecto siguiente"><svg class="project-arrow-icon" viewBox="0 0 20 24" aria-hidden="true" focusable="false"><path d="m7.5 4.5 6 7.5-6 7.5"/></svg></button></div>
+      <div class="project-carousel" id="project-carousel"><button class="project-arrow project-arrow-prev" type="button" aria-label="Proyecto anterior"><svg class="ui-icon ui-icon-left" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg></button><div class="grid" id="project-grid" aria-live="polite"></div><button class="project-arrow project-arrow-next" type="button" aria-label="Proyecto siguiente"><svg class="ui-icon ui-icon-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button></div>
       <div class="project-detail" id="project-detail" aria-live="polite"><div class="project-detail-shell"><div class="project-detail-inner" id="project-detail-inner"></div></div></div>
       <p class="empty-note" hidden>No hay proyectos en esta categoría todavía.</p>
     </section>
