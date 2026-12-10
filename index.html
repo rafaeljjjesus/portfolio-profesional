@@ -471,11 +471,12 @@
     #proyectos .project-carousel .project-title{font-size:clamp(25px,3vw,40px)}
     /* Controles de navegación: flechas en botones discretos y consistentes */
     #proyectos .project-arrow,.photo-viewer .photo-nav,.project-detail-close{
-      appearance:none;-webkit-appearance:none;display:grid;place-items:center;box-sizing:border-box;
-      width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0;
-      border:1px solid rgba(250,240,230,.58);border-radius:50%;
+      appearance:none;-webkit-appearance:none;display:flex;align-items:center;justify-content:center;
+      box-sizing:border-box;width:44px;height:44px;min-width:44px;min-height:44px;
+      padding:0;margin:0;border:1px solid rgba(250,240,230,.58);border-radius:4px;
       background:rgba(16,21,47,.24);box-shadow:0 3px 12px rgba(16,21,47,.16);
-      color:var(--paper);font:400 25px/1 var(--sans);text-shadow:none;cursor:pointer;
+      color:var(--paper);font-family:Arial,sans-serif;font-size:25px;font-weight:400;
+      line-height:1;text-align:center;text-indent:0;text-shadow:none;cursor:pointer;
       transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease,opacity .22s ease;
     }
     #proyectos .project-arrow{
@@ -483,8 +484,8 @@
       color:#FAF0E6!important;opacity:1!important;visibility:visible!important;
       transform:translateY(-50%);
     }
-    #proyectos .project-arrow-prev{left:0}
-    #proyectos .project-arrow-next{right:0}
+    #proyectos .project-arrow-prev{left:6px}
+    #proyectos .project-arrow-next{right:6px}
     #proyectos .project-arrow-prev:hover{transform:translate(-2px,-50%);background:var(--paper);color:var(--ink)!important}
     #proyectos .project-arrow-next:hover{transform:translate(2px,-50%);background:var(--paper);color:var(--ink)!important}
     #proyectos .project-arrow:focus-visible,.photo-viewer .photo-nav:focus-visible,.project-detail-close:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
@@ -495,22 +496,22 @@
     .photo-viewer .photo-nav.next{right:clamp(12px,3vw,48px)}
     .photo-viewer .photo-nav.prev:hover{transform:translateY(-50%) scale(1.05);background:var(--paper);color:var(--ink)}
     .photo-viewer .photo-nav.next:hover{transform:translateY(-50%) scale(1.05);background:var(--paper);color:var(--ink)}
-    .project-detail-close{width:46px;height:46px;color:var(--paper);font-size:25px}
+    .project-detail-close{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:4px;color:var(--paper);font-size:25px;line-height:1}
     .project-detail-close:hover{transform:translateY(-2px);background:var(--paper);color:var(--ink);border-color:var(--paper)}
     #proyectos .count{font-variant-numeric:tabular-nums}
     @keyframes project-arrive{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:translateX(0)}}
     @media(max-width:800px){
       #proyectos .project-carousel .grid{width:calc(100% - 112px)}
-      #proyectos .project-arrow{width:42px;height:42px;min-width:42px;min-height:42px;font-size:24px}
+      #proyectos .project-arrow{width:42px;height:42px;min-width:42px;min-height:42px;border-radius:4px;font-size:24px}
       #proyectos .project-carousel .project-info{gap:10px}
     }
     @media(max-width:520px){
       #proyectos .project-carousel .grid{width:calc(100% - 104px)}
-      #proyectos .project-arrow{width:40px;height:40px;min-width:40px;min-height:40px;font-size:23px}
+      #proyectos .project-arrow{width:40px;height:40px;min-width:40px;min-height:40px;border-radius:4px;font-size:23px}
       #proyectos .project-carousel .project .media{aspect-ratio:16/9!important}
       #proyectos .project-carousel .project-info{display:block;padding-top:14px}
       #proyectos .project-carousel .project-type{margin-top:8px;display:inline-block}
-      #proyectos .project-arrow{top:calc((100vw - 140px)*.28125)}
+      #proyectos .project-arrow{top:calc((100vw - 140px)*.28125);transform:translateY(-50%)}
     }
     @media(prefers-reduced-motion:reduce){#proyectos .project-carousel .project-leave,#proyectos .project-carousel .project-enter.is-entering{transition:none!important;filter:none!important;transform:none!important;opacity:1!important}}
 
