@@ -856,7 +856,7 @@
       }else if(p.src){
         content='<div class="project-detail-head"><div class="project-detail-heading"><h2>'+p.title+'</h2><p>'+p.description+'</p><p class="project-meta">'+(p.year||'')+'</p></div></div>';
         if(p.title==='En los 90'){
-          content+='<div class="narrative-scenes videoclip-players"><div class="scene-item videoclip-player"><h3>Videoclip en la web</h3><p class="project-meta">Reproducción del archivo original</p><div class="videoclip-player-media"><video src="'+p.src+'" controls playsinline preload="metadata"></video></div></div><div class="scene-item videoclip-player"><h3>Videoclip en YouTube</h3><p class="project-meta">Reproducción desde el canal de Venturí</p><div class="videoclip-player-media"><iframe src="https://www.youtube-nocookie.com/embed/'+p.youtubeId+'?rel=0" title="En los 90 · Venturí en YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div></div>';
+          content+='<div class="scene-item en-los-90-preview-item"><h3>Un fragmento</h3><p class="project-meta">Vista previa · 0:31–0:39</p><div class="scene-preview en-los-90-preview"><span class="scene-preview-media"><video data-src="'+p.preview+'" data-preview-start="31" data-preview-end="39" muted playsinline preload="none"></video></span><span class="scene-preview-label">En los 90 · Venturí</span></div></div><div class="narrative-scenes videoclip-players"><div class="scene-item videoclip-player"><h3>Videoclip en la web</h3><p class="project-meta">Reproducción del archivo original</p><div class="videoclip-player-media"><video src="'+p.src+'" controls playsinline preload="metadata"></video></div></div><div class="scene-item videoclip-player"><h3>Videoclip en YouTube</h3><p class="project-meta">Reproducción desde el canal de Venturí</p><div class="videoclip-player-media"><iframe src="https://www.youtube-nocookie.com/embed/'+p.youtubeId+'?rel=0" title="En los 90 · Venturí en YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div></div>';
         }else{
           content+=(p.type==='Video'?'<video src="'+p.src+'" controls autoplay playsinline style="width:100%;max-height:76vh;display:block"></video>':'<img src="'+p.src+'" alt="'+p.title+'" style="max-width:100%;display:block">');
           if(p.externalUrl)content+='<p style="margin-top:20px"><a class="text-link" href="'+p.externalUrl+'" target="_blank" rel="noopener noreferrer">Ver videoclip en YouTube ↗</a></p>';
@@ -900,6 +900,17 @@
           else{media.textContent=scene.title;media.classList.add('scene-preview-still')}
           button.addEventListener('click',()=>showShort(scene,p));
         });
+      }
+      if(p.title==='En los 90'){
+        const preview=detail.querySelector('.en-los-90-preview video');
+        if(preview){
+          const start=Number(preview.dataset.previewStart),end=Number(preview.dataset.previewEnd);
+          const begin=()=>{if(preview.currentTime<start||preview.currentTime>=end)preview.currentTime=start};
+          preview.addEventListener('loadedmetadata',begin,{once:true});
+          preview.addEventListener('timeupdate',()=>{if(preview.currentTime>=end){preview.currentTime=start;preview.play().catch(()=>{})}});
+          const previewObserver=('IntersectionObserver'in window)?new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){if(!preview.src){preview.src=preview.dataset.src;preview.load()}else begin();preview.play().catch(()=>{})}else preview.pause()})},{rootMargin:'180px 0px'}):null;
+          if(previewObserver)previewObserver.observe(preview);else{preview.src=preview.dataset.src;preview.load();preview.addEventListener('loadedmetadata',()=>preview.play().catch(()=>{}),{once:true})}
+        }
       }
       if(p.gallery){
         detail.querySelectorAll('.photo-gallery img').forEach((img,i)=>{
