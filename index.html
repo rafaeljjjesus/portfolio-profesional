@@ -513,6 +513,22 @@
       #proyectos .project-carousel .project-type{margin-top:8px;display:inline-block}
       #proyectos .project-arrow{top:calc((100vw - 140px)*.28125);transform:translateY(-50%)}
     }
+    /* Medida única y rígida para todos los marcos de navegación */
+    #proyectos .project-arrow,
+    .photo-viewer .photo-nav,
+    .project-detail-footer .project-detail-close{
+      -webkit-appearance:none!important;appearance:none!important;
+      display:inline-flex!important;align-items:center!important;justify-content:center!important;
+      flex:0 0 44px!important;width:44px!important;min-width:44px!important;max-width:44px!important;
+      height:44px!important;min-height:44px!important;max-height:44px!important;
+      box-sizing:border-box!important;padding:0!important;margin:0!important;
+      border:1px solid rgba(250,240,230,.58)!important;border-radius:4px!important;
+      line-height:1!important;text-align:center!important;text-indent:0!important;
+      vertical-align:middle!important;
+    }
+    #proyectos .project-arrow{font-family:Arial,sans-serif!important;font-size:25px!important}
+    .photo-viewer .photo-nav{font-family:Arial,sans-serif!important;font-size:25px!important}
+    .project-detail-footer .project-detail-close{font-family:Arial,sans-serif!important;font-size:25px!important}
     @media(prefers-reduced-motion:reduce){#proyectos .project-carousel .project-leave,#proyectos .project-carousel .project-enter.is-entering{transition:none!important;filter:none!important;transform:none!important;opacity:1!important}}
 
   </style>
